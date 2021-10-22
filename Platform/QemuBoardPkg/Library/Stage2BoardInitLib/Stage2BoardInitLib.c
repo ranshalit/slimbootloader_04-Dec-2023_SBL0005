@@ -36,6 +36,11 @@ CONST DISPLAY_TIMING_INFO mDefaultTiming = {
   600,   1,  4,   23, 1
 };
 
+UINT8
+GetGraphicsDeviceNumber (
+  VOID
+);
+
 /**
   Test variable services.
 
@@ -231,7 +236,7 @@ EmuGraphicsInit (
     GfxPolicy.DisaplayTimingInfo.Vdisp = QemuVbt->ResY;
   }
 
-  DevPciBase = GetDeviceAddr (OsBootDeviceGraphics, 0);
+  DevPciBase = ((UINT32) GetGraphicsDeviceNumber ()) << 8;
   Status = GraphicsInit (DevPciBase, &GfxPolicy);
   if (!EFI_ERROR (Status)) {
     Status = GetGraphicOutputModeInfo (&GopMode);
@@ -417,7 +422,7 @@ UpdateSerialPortInfo (
 )
 {
   SerialPortInfo->Type     = 1;
-  SerialPortInfo->BaseAddr = GetSerialPortBase();
+  SerialPortInfo->BaseAddr = (UINT32) GetSerialPortBase();
   SerialPortInfo->RegWidth = GetSerialPortStrideSize();
 }
 
@@ -436,7 +441,7 @@ UpdateOsBootMediumInfo (
 
   FillBootOptionListFromCfgData (OsBootOptionList);
 
-  if (OsBootOptionList->CurrentBoot == MAX_BOOT_OPTION_CFGDATA_ENTRY) {
+  if (OsBootOptionList->CurrentBoot == MAX_BOOT_OPTION_ENTRY - 1) {
     //
     // Read boot order, it is passed in by QEMU command
     //   QEMU boot order (a=1 c=2 d=3 n=4 at CMOS 0x3D)

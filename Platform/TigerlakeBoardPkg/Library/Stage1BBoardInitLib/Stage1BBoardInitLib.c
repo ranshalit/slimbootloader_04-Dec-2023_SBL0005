@@ -100,6 +100,12 @@ TccModePreMemConfig (
   FspmUpd->FspmConfig.DsoTuningEnPreMem      = TccCfgData->TccTuning;
   FspmUpd->FspmConfig.TccErrorLogEnPreMem    = TccCfgData->TccErrorLog;
 
+  // S0ix is disabled if TCC is enabled.
+  if (PLAT_FEAT.S0ixEnable == 1) {
+    PLAT_FEAT.S0ixEnable = 0;
+    DEBUG ((DEBUG_INFO, "S0ix is turned off when TCC is enabled\n"));
+  }
+
   // Load TCC stream config from container
   TccStreamBase = NULL;
   TccStreamSize = 0;
@@ -121,6 +127,9 @@ TccModePreMemConfig (
       FspmUpd->FspmConfig.PowerDownMode          = PolicyConfig->MemPowerDown;
       FspmUpd->FspmConfig.DisPgCloseIdleTimeout  = PolicyConfig->DisPgCloseIdle;
       PLAT_FEAT.S0ixEnable                       = PolicyConfig->Sstates;
+      if (PLAT_FEAT.S0ixEnable == 1) {
+        DEBUG ((DEBUG_INFO, "S0ix is forced turning on by TCC DSO\n"));
+      }
       DEBUG ((DEBUG_INFO, "Dump TCC DSO BIOS settings:\n"));
       DumpHex (2, 0, sizeof(BIOS_SETTINGS), PolicyConfig);
     }
@@ -308,6 +317,20 @@ UpdateFspConfig (
   Fspmcfg->EnhancedInterleave   = MemCfgData->EnhancedInterleave;
   Fspmcfg->RankInterleave       = MemCfgData->RankInterleave;
   Fspmcfg->RhPrevention         = MemCfgData->RhPrevention;
+
+  // Skip CPU replacement check for embedded design to always enable fast boot
+  Fspmcfg->SkipCpuReplacementCheck = 1;
+
+  switch (GetPlatformId ()) {
+    case BoardIdTglHDdr4SODimm:
+    case 0xF:
+      Fspmcfg->PrmrrSize          = 0x100000;
+      Fspmcfg->MmioSizeAdjustment = 0x308;
+      break;
+    default:
+      break;
+  }
+
   if(MemCfgData->RhPrevention == 1) {
     Fspmcfg->RhSolution         = MemCfgData->RhSolution;
   }
@@ -318,7 +341,7 @@ UpdateFspConfig (
   Fspmcfg->ChHashEnable         = MemCfgData->ChHashEnable;
   Fspmcfg->ChHashInterleaveBit  = MemCfgData->ChHashInterleaveBit;
   Fspmcfg->ChHashMask           = MemCfgData->ChHashMask;
-//    Fspmcfg->CkeRankMapping       = MemCfgData->CkeRankMapping;
+
   Fspmcfg->RemapEnable          = MemCfgData->RemapEnable;
   Fspmcfg->ScramblerSupport     = MemCfgData->ScramblerSupport;
 
@@ -495,9 +518,15 @@ UpdateFspConfig (
   FeaturesCfgData = (FEATURES_CFG_DATA *) FindConfigDataByTag (CDATA_FEATURES_TAG);
   if (FeaturesCfgData != NULL) {
     PLAT_FEAT.S0ixEnable = FeaturesCfgData->Features.S0ix;
+
+    // S0ix is disabled if TSN is enabled.
+    if ((PLAT_FEAT.S0ixEnable == 1) && (SiCfgData != NULL) && (SiCfgData->PchTsnEnable == 1)) {
+      PLAT_FEAT.S0ixEnable = 0;
+      DEBUG ((DEBUG_INFO, "S0ix is turned off when TSN is enabled\n"));
+    }
   }
 
-    // Update TCC related UPDs if TCC is enabled
+  // Update TCC related UPDs if TCC is enabled
   if (FeaturePcdGet (PcdTccEnabled)) {
     TccModePreMemConfig (FspmUpd);
   }
@@ -844,12 +873,12 @@ BoardInit (
   IN  BOARD_INIT_PHASE  InitPhase
 )
 {
-  UINTN                 PmcBase;
+  UINTN                 PmcMmioBase;
   PLT_DEVICE_TABLE      *PltDeviceTable;
   UINT8                 BoardId;
   SILICON_CFG_DATA      *SiCfgData;
 
-  PmcBase = MM_PCI_ADDRESS (0, PCI_DEVICE_NUMBER_PCH_PMC, PCI_FUNCTION_NUMBER_PCH_PMC, 0);
+  PmcMmioBase = PCH_PWRM_BASE_ADDRESS;
 
   switch (InitPhase) {
   case PreConfigInit:
@@ -905,8 +934,7 @@ DEBUG_CODE_END();
     // Set the DISB bit in PCH (DRAM Initialization Scratchpad Bit)
     // prior to starting DRAM Initialization Sequence.
     //
-    MmioOr32 (PmcBase + R_PCH_PMC_GEN_PMCON_A, B_PCH_PMC_GEN_PMCON_A_DISB);
-
+    MmioOr32 (PmcMmioBase + R_PMC_PWRM_GEN_PMCON_A, B_PCH_PMC_GEN_PMCON_A_DISB);
     switch (GetPlatformId ()) {
       case BoardIdTglHDdr4SODimm:
       case 0xF:
@@ -920,14 +948,12 @@ DEBUG_CODE_END();
         ConfigureGpio (CDATA_NO_TAG, sizeof (mGpioTablePreMemTglUDdr4) / sizeof (mGpioTablePreMemTglUDdr4[0]), (UINT8*)mGpioTablePreMemTglUDdr4);
         break;
     }
-
     break;
   case PostMemoryInit:
     //
     // Clear the DISB bit after completing DRAM Initialization Sequence
     //
-    MmioAnd32 (PmcBase + R_PCH_PMC_GEN_PMCON_A, 0);
-
+    MmioAnd32 (PmcMmioBase + R_PMC_PWRM_GEN_PMCON_A, (UINT32)~B_PCH_PMC_GEN_PMCON_A_DISB);
     break;
   case PreTempRamExit:
     break;

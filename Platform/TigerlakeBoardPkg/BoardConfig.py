@@ -25,7 +25,7 @@ class Board(BaseBoard):
 
         self.VERINFO_IMAGE_ID       = 'SBL_TGL'
         self.VERINFO_PROJ_MAJOR_VER = 1
-        self.VERINFO_PROJ_MINOR_VER = 2
+        self.VERINFO_PROJ_MINOR_VER = 3
         self.VERINFO_SVN            = 1
         self.VERINFO_BUILD_DATE     = time.strftime("%m/%d/%Y")
 
@@ -40,6 +40,17 @@ class Board(BaseBoard):
         self.PCI_EXPRESS_BASE     = 0xC0000000
         self.PCI_IO_BASE          = 0x00002000
         self.PCI_MEM32_BASE       = 0x80000000
+        self.PCI_MEM64_BASE       = 0x1000000000
+
+        if self.BUILD_ARCH == 'X64':
+            # Assign Mem64/PMem64 PCI resources except for Bus0
+            self._PCI_ENUM_DOWNGRADE_MEM64  = 0
+            self._PCI_ENUM_DOWNGRADE_PMEM64 = 0
+            # Downgrade all devices on bus 0 but iGFX
+            self._PCI_ENUM_DOWNGRADE_BUS0   = 2
+            self.SUPPORT_ARI          = 1
+            self.SUPPORT_SR_IOV       = 1
+
         self.ACPI_PM_TIMER_BASE   = 0x1808
         self.LOADER_ACPI_RECLAIM_MEM_SIZE = 0x000090000
 
@@ -66,6 +77,9 @@ class Board(BaseBoard):
         # 0: Disable  1: Enable  2: Auto (disable for UEFI payload, enable for others)
         self.ENABLE_SMM_REBASE     = 2
         self.ENABLE_GRUB_CONFIG    = 1		#CONNYWERNER
+
+        # Allow boot through GRUB config
+        self.ENABLE_GRUB_CONFIG   = 1
 
         if self.HAVE_FIT_TABLE:
             self.FIT_ENTRY_MAX_NUM  = 10
@@ -185,7 +199,7 @@ class Board(BaseBoard):
         if self.NON_REDUNDANT_SIZE < Non_Redundant_Components_Size:
             raise Exception ('Non redundant region size 0x%x is smaller than required components size 0x%x!' % (self.NON_REDUNDANT_SIZE, Non_Redundant_Components_Size))
 
-        self.PLD_HEAP_SIZE        = 0x04000000
+        self.PLD_HEAP_SIZE        = 0x08000000
         self.PLD_STACK_SIZE       = 0x00020000
         self.PLD_RSVD_MEM_SIZE    = 0x00500000
 
@@ -254,7 +268,7 @@ class Board(BaseBoard):
         dsc['LibraryClasses.%s' % self.BUILD_ARCH] = [
             'LoaderLib|Platform/CommonBoardPkg/Library/LoaderLib/LoaderLib.inf',
             'PchInfoLib|Silicon/$(PCH_PKG_NAME)/Library/PchInfoLib/PchInfoLib.inf',
-            'PchPcrLib|Silicon/$(PCH_PKG_NAME)/Library/PchPcrLib/PchPcrLib.inf',
+            'PchPcrLib|Silicon/CommonSocPkg/Library/PchPcrLib/PchPcrLib.inf',
             'PchP2sbLib|Silicon/$(PCH_PKG_NAME)/Library/PchP2sbLib/PchP2sbLib.inf',
             'PchSbiAccessLib|Silicon/CommonSocPkg/Library/PchSbiAccessLib/PchSbiAccessLib.inf',
             'PlatformHookLib|Silicon/$(SILICON_PKG_NAME)/Library/PlatformHookLib/PlatformHookLib.inf',

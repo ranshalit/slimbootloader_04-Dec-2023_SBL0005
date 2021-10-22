@@ -81,6 +81,7 @@
 #include <Library/LocalApicLib.h>
 #include <Library/TccLib.h>
 #include "Dts.h"
+#include <Library/PlatformHookLib.h>
 
 // GPIO group table to convert from alphabet group index to pad group ID
 CONST UINT8 mPchGpioGroup[2][26] = {
@@ -326,16 +327,6 @@ CONST EFI_ACPI_COMMON_HEADER *mPlatformAcpiTables[] = {
   (EFI_ACPI_COMMON_HEADER *)&mAcpiTccRtctTableTemplate,
   NULL
 };
-
-UINT8
-GetSerialPortStrideSize (
-  VOID
-);
-
-UINT32
-GetSerialPortBase (
-  VOID
-  );
 
 VOID
 EnableLegacyRegions (
@@ -984,10 +975,12 @@ BoardInit (
       }
       if (FspGfxHob != NULL) {
         DEBUG ((DEBUG_INFO, "FspGfxHob->FrameBufferBase = 0x%lx\n", FspGfxHob->FrameBufferBase));
-        PciWrite8 (PCI_LIB_ADDRESS(SA_IGD_BUS, SA_IGD_DEV, SA_IGD_FUN_0, PCI_COMMAND_OFFSET), \
-                   EFI_PCI_COMMAND_MEMORY_SPACE | EFI_PCI_COMMAND_BUS_MASTER);
+        PciWrite32 (PCI_LIB_ADDRESS(SA_IGD_BUS, SA_IGD_DEV, SA_IGD_FUN_0, 0x1C), \
+                   (UINT32)RShiftU64 (FspGfxHob->FrameBufferBase, 32));
         PciWrite32 (PCI_LIB_ADDRESS(SA_IGD_BUS, SA_IGD_DEV, SA_IGD_FUN_0, 0x18), \
                    (UINT32)FspGfxHob->FrameBufferBase);
+        PciWrite8 (PCI_LIB_ADDRESS(SA_IGD_BUS, SA_IGD_DEV, SA_IGD_FUN_0, PCI_COMMAND_OFFSET), \
+                   EFI_PCI_COMMAND_MEMORY_SPACE | EFI_PCI_COMMAND_BUS_MASTER);
       } else {
         DEBUG ((DEBUG_ERROR, "FspGfxHob is not available\n"));
       }
@@ -1370,9 +1363,8 @@ UpdateFspConfig (
     // Inform FSP to skip debug UART init
     FspsConfig->SerialIoDebugUartNumber = DebugPort;
     FspsConfig->SerialIoUartMode[DebugPort] = 0x4;
-    if (S0IX_STATUS() == 1) {
-      FspsConfig->SerialIoUartMode[DebugPort] = 1;    // Force UART to PCI mode to enable OS to have full control
-    }
+  } else if (S0IX_STATUS() == 1) {  // legacy UART
+    FspsConfig->SerialIoUartMode[2] = 1;  // Force UART to PCI mode to enable OS to have full control
   }
 
   //
@@ -1430,21 +1422,20 @@ UpdateFspConfig (
       if (RegionType < FlashRegionMax) {
         if (RegionType != FlashRegionBios) {
           Status = GetComponentInfo (FLASH_MAP_SIG_SPI_IAS1, &SpiIasBase, NULL);
-          if (EFI_ERROR (Status)) {
-            return;
-          }
-          SpiIasBase &= 0xFFFF;
-          Status = SpiGetRegionAddress (RegionType, &BaseAddress, &TotalSize);
           if (!EFI_ERROR (Status)) {
-            if ((PcdGet32 (PcdSpiIasImage1RegionSize) + PcdGet32 (PcdSpiIasImage2RegionSize)) <= TotalSize) {
-              IasProtected = TRUE;
-              FspsConfig->PchWriteProtectionEnable[PrIndex] = TRUE;
-              FspsConfig->PchReadProtectionEnable[PrIndex]  = FALSE;
-              FspsConfig->PchProtectedRangeBase[PrIndex]    = (UINT16) ((BaseAddress + SpiIasBase) >> 12);
-              FspsConfig->PchProtectedRangeLimit[PrIndex]   = (UINT16) ((BaseAddress + SpiIasBase +
-                                                          PcdGet32 (PcdSpiIasImage1RegionSize) +
-                                                          PcdGet32 (PcdSpiIasImage2RegionSize) - 1) >> 12);
-              PrIndex++;
+            SpiIasBase &= 0xFFFF;
+            Status = SpiGetRegionAddress (RegionType, &BaseAddress, &TotalSize);
+            if (!EFI_ERROR (Status)) {
+              if ((PcdGet32 (PcdSpiIasImage1RegionSize) + PcdGet32 (PcdSpiIasImage2RegionSize)) <= TotalSize) {
+                IasProtected = TRUE;
+                FspsConfig->PchWriteProtectionEnable[PrIndex] = TRUE;
+                FspsConfig->PchReadProtectionEnable[PrIndex]  = FALSE;
+                FspsConfig->PchProtectedRangeBase[PrIndex]    = (UINT16) ((BaseAddress + SpiIasBase) >> 12);
+                FspsConfig->PchProtectedRangeLimit[PrIndex]   = (UINT16) ((BaseAddress + SpiIasBase +
+                                                            PcdGet32 (PcdSpiIasImage1RegionSize) +
+                                                            PcdGet32 (PcdSpiIasImage2RegionSize) - 1) >> 12);
+                PrIndex++;
+              }
             }
           }
         } else {
@@ -1721,10 +1712,6 @@ UpdateFspConfig (
 
     // PCH SERIAL_UART_CONFIG
     for (Index = 0; Index < GetPchMaxSerialIoUartControllersNum (); Index++) {
-      FspsConfig->SerialIoUartParity[Index]          = 1;
-      FspsConfig->SerialIoUartDataBits[Index]        = 0x8;
-      FspsConfig->SerialIoUartStopBits[Index]        = 1;
-      FspsConfig->SerialIoUartAutoFlow[Index]        = 1;
       FspsConfig->SerialIoUartPowerGating[Index]     = 2;
       FspsConfig->SerialIoUartDmaEnable[Index]       = 1;
       FspsConfig->SerialIoUartDbg2[Index]            = 0;
@@ -1900,8 +1887,12 @@ UpdateFrameBufferInfo (
   OUT  EFI_PEI_GRAPHICS_INFO_HOB   *GfxInfo
 )
 {
+  UINT64  GfxBar;
+
   if (PcdGetBool (PcdIntelGfxEnabled)) {
-    GfxInfo->FrameBufferBase = PciRead32 (PCI_LIB_ADDRESS (SA_IGD_BUS, SA_IGD_DEV, SA_IGD_FUN_0, 0x18)) & 0xFFFFFF00;
+    GfxBar  = LShiftU64 (PciRead32 (PCI_LIB_ADDRESS (SA_IGD_BUS, SA_IGD_DEV, SA_IGD_FUN_0, 0x1C)), 32);
+    GfxBar += (PciRead32 (PCI_LIB_ADDRESS (SA_IGD_BUS, SA_IGD_DEV, SA_IGD_FUN_0, 0x18)) & 0xFFFFFF00);
+    GfxInfo->FrameBufferBase = (PHYSICAL_ADDRESS) GfxBar;
   }
 }
 
@@ -1981,7 +1972,7 @@ UpdateSerialPortInfo (
   IN  SERIAL_PORT_INFO  *SerialPortInfo
 )
 {
-  SerialPortInfo->BaseAddr = GetSerialPortBase();
+  SerialPortInfo->BaseAddr = (UINT32) GetSerialPortBase();
   SerialPortInfo->RegWidth = GetSerialPortStrideSize();
   if (GetDebugPort () >= PCH_MAX_SERIALIO_UART_CONTROLLERS) {
     // IO Type
@@ -3014,8 +3005,8 @@ PlatformUpdateAcpiGnvs (
 
 
   // System Agent
-  SaNvs->Mmio64Base               = 0;
-  SaNvs->Mmio64Length             = 0;
+  SaNvs->Mmio64Base               = PcdGet64(PcdPciResourceMem64Base);
+  SaNvs->Mmio64Length             = 0x4000000000ULL;
   SaNvs->Mmio32Base               = PcdGet32(PcdPciResourceMem32Base);
   SaNvs->Mmio32Length             = ACPI_MMIO_BASE_ADDRESS - SaNvs->Mmio32Base;
   SaNvs->XPcieCfgBaseAddress      = (UINT32)(PcdGet64(PcdPciExpressBaseAddress));
