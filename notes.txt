@@ -1,0 +1,82 @@
+To get SBL source, from Command Prompt:
+	md SBL
+	cd SBL
+	git clone https://github.com/slimbootloader/slimbootloader.git
+
+To create keys in SBL\slimbootloader\Keys directory (only needs to be done once):
+	cd slimbootloader
+	python BootloaderCorePkg\Tools\GenerateKeys.py -k Keys
+	set SBL_KEY_DIR=Keys
+
+Copy existing TCTL BIOS BVTLR011.bin to SBL\slimbootloader
+Copy existing TCTO BIOS BVTOR011.bin to SBL\slimbootloader
+Copy existing UEFI payload to SBL\slimbootloader\PayloadPkg\PayloadBins\UefiPld.fd
+
+Create new configuration delta file for board (only needs to be done once):
+	copy Platform\TigerlakeBoardPkg\CfgData\CfgData_Int_Tglu_Ddr4.dlt Platform\TigerlakeBoardPkg\CfgData\CfgData_Int_Tglu_Cg_TCTL.dlt
+	copy Platform\TigerlakeBoardPkg\CfgData\CfgData_Int_Tglu_DdrLp4.dlt Platform\TigerlakeBoardPkg\CfgData\CfgData_Int_Tglu_Cg_TCTO.dlt
+
+Add new configuration delta file to build (only needs to be done once):
+	Modify SBL\slimbootloader\Platform\TigerlakeBoardPkg\BoardConfig.py to append new board.dlt file to self._CFGDATA_EXT_FILE
+
+For TCTL:
+
+	In SBL\slimbootloader\Platform\TigerlakeBoardPkg\Library\Stage1ABoardInitLib\Stage1ABoardInitLib.c, set the following in EarlyPlatformDataCheck:
+		SetDebugPort (0x03);			// External (cBC UART) 57600 8 data bits, no parity, 1 stop bit, no flow control
+		SetPlatformId (BoardIdTglCgTCTL);	// congatec TCTL
+
+	To build:
+		python BuildLoader.py build tgl -p "OsLoader.efi:LLDR:Lz4;UefiPld.fd:UEFI:Lzma"
+		python Platform/TigerlakeBoardPkg/Script/StitchLoader.py -i BVTLR011.bin -s Outputs/tgl/SlimBootloader.bin -o sbl_tgl_Cg_TCTL.bin
+
+	To modify configuration:
+		python BootloaderCorePkg/Tools/ConfigEditor.py
+		File->Open Config YAML file->\SBL\slimbootloader\Platform\TigerlakeBoardPkg\CfgData\CfgDataDef.yaml
+		File->Load Config Changes from Delta file->\SBL\slimbootloader\Platform\TigerlakeBoardPkg\CfgData\CfgData_Int_Tglu_Cg_TCTL.dlt
+	To save configuration:
+		File->Save Config Changes to Delta file->\SBL\slimbootloader\Platform\TigerlakeBoardPkg\CfgData\CfgData_Int_Tglu_Cg_TCTL.dlt
+		Rebuild (see above).
+
+For TCTO:
+
+	In SBL\slimbootloader\Platform\TigerlakeBoardPkg\Library\Stage1ABoardInitLib\Stage1ABoardInitLib.c, set the following in EarlyPlatformDataCheck:
+		SetDebugPort (0x03);			// External (cBC UART) 57600 8 data bits, no parity, 1 stop bit, no flow control
+		SetPlatformId (BoardIdTglCgTCTO);	// congatec TCTO
+
+	Debug build with debug UEFI payload:
+		python BuildLoader.py build tgl -p "OsLoader.efi:LLDR:Lz4;UefiPld_debug.fd:UEFI:Lzma"
+		python Platform/TigerlakeBoardPkg/Script/StitchLoader.py -i BVTOR011.bin -s Outputs/tgl/SlimBootloader.bin -o sbl_tgl_Cg_TCTO.bin
+		
+	Release build with UEFI payload:	
+		python BuildLoader.py build tgl -p "OsLoader.efi:LLDR:Lz4;UefiPld.fd:UEFI:Lzma" -r
+		python Platform/TigerlakeBoardPkg/Script/StitchLoader.py -i BVTOR011.bin -s Outputs/tgl/SlimBootloader.bin -o sbl_tgl_Cg_TCTO.bin
+
+	To modify configuration:
+		python BootloaderCorePkg/Tools/ConfigEditor.py
+		File->Open Config YAML file->\SBL\slimbootloader\Platform\TigerlakeBoardPkg\CfgData\CfgDataDef.yaml
+		File->Load Config Changes from Delta file->\SBL\slimbootloader\Platform\TigerlakeBoardPkg\CfgData\CfgData_Int_Tglu_Cg_TCTO.dlt
+	To save configuration:
+		File->Save Config Changes to Delta file->\SBL\slimbootloader\Platform\TigerlakeBoardPkg\CfgData\CfgData_Int_Tglu_Cg_TCTO.dlt
+		Rebuild (see above).
+
+To clean:
+	python BuildLoader.py clean
+	
+	
+To generate capsule image for Tiger Lake platform:
+	python ./BootloaderCorePkg/Tools/GenCapsuleFirmware.py -p BIOS Outputs/tgl/SlimBootloader.bin -k keys/FirmwareUpdateTestKey_Priv_RSA2048.pem -o FwuImage.bin
+
+
+edk2 payload build:
+	edksetup.bat
+	
+	debug build:
+	build -a IA32 -a X64 -p UefiPayloadPkg\UefiPayloadPkg.dsc -b DEBUG -t VS2017 -D BOOTLOADER=SBL
+	
+	release build:
+	build -a IA32 -a X64 -p UefiPayloadPkg\UefiPayloadPkg.dsc -b RELEASE -t VS2017 -D BOOTLOADER=SBL
+	
+	VS2017 refers to the congatec applied / preferred toolkit Visual Studio 2017
+
+Current status:
+	

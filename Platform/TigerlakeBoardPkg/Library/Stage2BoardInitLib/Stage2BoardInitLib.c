@@ -881,6 +881,10 @@ IgdOpRegionPlatformInit (
     case BoardIdTglULp4Type4:
       IgdPlatformInfo.callback = (GOP_VBT_UPDATE_CALLBACK)(UINTN)&TglULpDdr4GopVbtSpecificUpdate;
       break;
+	case BoardIdTglCgTCTO:							//MOD000 v
+	case BoardIdTglCgTCTL:		    
+      IgdPlatformInfo.callback = NULL;
+      break;	      								//MOD000 ^
     default:
       DEBUG((DEBUG_INFO, "Unsupported board Id %x .....\n", GetPlatformId ()));
       IgdPlatformInfo.callback = NULL;
@@ -939,6 +943,9 @@ BoardInit (
       // Configure TSN GPIO table if TSN is enabled.
       if (SiCfgData->PchTsnEnable == 1) {
         switch (GetPlatformId ()) {
+		  case BoardIdTglCgTCTO:							//MOD000 v
+		  case BoardIdTglCgTCTL:		    
+            break;	      									//MOD000 ^			
           case BoardIdTglHDdr4SODimm:
           case 0x0F:
             ConfigureGpio (CDATA_NO_TAG, sizeof (mTglHTsnDeviceGpioTable) / sizeof (mTglHTsnDeviceGpioTable[0]), (UINT8*)mTglHTsnDeviceGpioTable);
@@ -1760,7 +1767,7 @@ SaveNvsData (
     DEBUG ((DEBUG_INFO, "MRC region size (0x%x) is less than NVS data\n", NvsSize));
     return EFI_OUT_OF_RESOURCES;
   }
-
+DEBUG ((DEBUG_INFO, "Buffer: (0x%x) Address: (0x%x)\n", Buffer, Address));	//CONNYWERNER
   //
   // Compare input data against the stored MRC training data
   // if they match, no need to update again.

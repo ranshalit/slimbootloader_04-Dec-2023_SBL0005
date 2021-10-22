@@ -37,6 +37,9 @@
 #include <PlatformBoardId.h>
 #include <TccConfigSubRegions.h>
 #include <Library/ResetSystemLib.h>
+//CGMOD000v
+#include <cgPeiSpdTables.h>
+//CGMOD000^
 
 CONST PLT_DEVICE  mPlatformDevices[]= {
   {{0x00001700}, OsBootDeviceSata  , 0 },
@@ -415,7 +418,10 @@ UpdateFspConfig (
   case BoardIdTglULp4Type4:
     CopyMem(SaDisplayConfigTable, (VOID *)(UINTN)mTglULpDdr4RowDisplayDdiConfig, sizeof(mTglULpDdr4RowDisplayDdiConfig));
     break;
-  default:
+  case BoardIdTglCgTCTO:		//MOD000 v
+  case BoardIdTglCgTCTL:		 
+    break;  					//MOD000 ^
+  default:	
     DEBUG((DEBUG_INFO, "Unsupported board Id %x .....\n", BoardId));
     break;
   }
@@ -508,6 +514,96 @@ UpdateFspConfig (
     Fspmcfg->TcssItbtPcie3En  = 0;
     Fspmcfg->DmiAspmCtrl      = 2;// ASPM configuration on the CPU side of the DMI/OPI Link
   }
+
+	//
+	// Soldered down memory configuration data for congatec boards 							//MOD000v  
+	//
+	if (GetPlatformId () == BoardIdTglCgTCTO)
+	{
+		UINT32 B5Data32;
+		UINT32 B6Data32;
+		UINT32 B7Data32;
+
+		UINT32 B8Data32;
+		UINT32 B9Data32;           
+		UINT32 B10Data32;
+
+
+		GpioGetInputValue (GPIO_VER2_LP_GPP_B5, &B5Data32);
+		GpioGetInputValue (GPIO_VER2_LP_GPP_B6, &B6Data32);
+		GpioGetInputValue (GPIO_VER2_LP_GPP_B7, &B7Data32);
+
+		GpioGetInputValue (GPIO_VER2_LP_GPP_B8,  &B8Data32);
+		GpioGetInputValue (GPIO_VER2_LP_GPP_B9,  &B9Data32);
+		GpioGetInputValue (GPIO_VER2_LP_GPP_B10, &B10Data32);
+		
+		DEBUG((DEBUG_INFO,"!!! MEM STRAPS !!! GPP_B5:%02x, GPP_B6:%02x, GPP_B7:%02x, GPP_B8:%02x, GPP_B9:%02x, GPP_B10:%02x !!!\n",B5Data32,B6Data32,B7Data32,B8Data32,B9Data32,B10Data32 ));
+
+		
+		SetMem (&Fspmcfg->SpdAddressTable, sizeof(MemCfgData->SpdAddressTable), 0);
+	 
+		// Variant 050320
+		if( (B5Data32 == 1) && (B6Data32 == 0) && (B7Data32 == 0) && (B8Data32 == 1) && (B9Data32 == 1) && (B10Data32 == 1) )
+		{
+		DEBUG((DEBUG_INFO, "Detected TCTO 050320 with MT53E256M32D2DS-046 IT:B\n"));
+		
+		CopyMem((VOID*)(Fspmcfg->MemorySpdPtr000), mCgTCTO050320_MEM1, 512);
+		CopyMem((VOID*)(Fspmcfg->MemorySpdPtr010), mCgTCTO050320_MEM1, 512);	  
+		CopyMem((VOID*)(Fspmcfg->MemorySpdPtr020), mCgTCTO050320_MEM1, 512);
+		CopyMem((VOID*)(Fspmcfg->MemorySpdPtr030), mCgTCTO050320_MEM1, 512);
+		CopyMem((VOID*)(Fspmcfg->MemorySpdPtr100), mCgTCTO050320_MEM1, 512);
+		CopyMem((VOID*)(Fspmcfg->MemorySpdPtr110), mCgTCTO050320_MEM1, 512);	  
+		CopyMem((VOID*)(Fspmcfg->MemorySpdPtr120), mCgTCTO050320_MEM1, 512);
+		CopyMem((VOID*)(Fspmcfg->MemorySpdPtr130), mCgTCTO050320_MEM1, 512);	
+
+		}
+		// Variant 050330
+		if( (B5Data32 == 1) && (B6Data32 == 1) && (B7Data32 == 1) && (B8Data32 == 1) && (B9Data32 == 1) && (B10Data32 == 1) )
+		{
+		DEBUG((DEBUG_INFO, "Detected TCTO 050330 with MT53E2G32D4DE-046 AIT:A\n"));	  
+		
+		CopyMem((VOID*)(Fspmcfg->MemorySpdPtr000), mCgTCTO050330_MEM1, 512);
+		CopyMem((VOID*)(Fspmcfg->MemorySpdPtr010), mCgTCTO050330_MEM1, 512);	  
+		CopyMem((VOID*)(Fspmcfg->MemorySpdPtr020), mCgTCTO050330_MEM1, 512);
+		CopyMem((VOID*)(Fspmcfg->MemorySpdPtr030), mCgTCTO050330_MEM1, 512);
+		CopyMem((VOID*)(Fspmcfg->MemorySpdPtr100), mCgTCTO050330_MEM1, 512);
+		CopyMem((VOID*)(Fspmcfg->MemorySpdPtr110), mCgTCTO050330_MEM1, 512);	  
+		CopyMem((VOID*)(Fspmcfg->MemorySpdPtr120), mCgTCTO050330_MEM1, 512);
+		CopyMem((VOID*)(Fspmcfg->MemorySpdPtr130), mCgTCTO050330_MEM1, 512);	
+		
+		}
+	 
+		// Variant 050331 / 650331
+		if( (B5Data32 == 0) && (B6Data32 == 1) && (B7Data32 == 1) && (B8Data32 == 1) && (B9Data32 == 1) && (B10Data32 == 1) ) 
+		{
+		DEBUG((DEBUG_INFO, "Detected TCTO 050331 / 650331 with MT53E1G32D2FW-046 IT:A\n"));	  
+			
+		CopyMem((VOID*)(Fspmcfg->MemorySpdPtr000), mCgTCTO050331_MEM1, 512);
+		CopyMem((VOID*)(Fspmcfg->MemorySpdPtr010), mCgTCTO050331_MEM1, 512);	  
+		CopyMem((VOID*)(Fspmcfg->MemorySpdPtr020), mCgTCTO050331_MEM1, 512);
+		CopyMem((VOID*)(Fspmcfg->MemorySpdPtr030), mCgTCTO050331_MEM1, 512);
+		CopyMem((VOID*)(Fspmcfg->MemorySpdPtr100), mCgTCTO050331_MEM1, 512);
+		CopyMem((VOID*)(Fspmcfg->MemorySpdPtr110), mCgTCTO050331_MEM1, 512);	  
+		CopyMem((VOID*)(Fspmcfg->MemorySpdPtr120), mCgTCTO050331_MEM1, 512);
+		CopyMem((VOID*)(Fspmcfg->MemorySpdPtr130), mCgTCTO050331_MEM1, 512);	
+
+		}
+		
+		// Variant 050332 / 650330
+		if( (B5Data32 == 1) && (B6Data32 == 0) && (B7Data32 == 1) && (B8Data32 == 1) && (B9Data32 == 1) && (B10Data32 == 1) )
+		{
+		DEBUG((DEBUG_INFO, "Detected TCTO 050332 / 650330 with MT53D512M32D2DS-046 IT:D\n"));	  	  
+
+		CopyMem((VOID*)(Fspmcfg->MemorySpdPtr000), mCgTCTO050332_MEM1, 512);
+		CopyMem((VOID*)(Fspmcfg->MemorySpdPtr010), mCgTCTO050332_MEM1, 512);	  
+		CopyMem((VOID*)(Fspmcfg->MemorySpdPtr020), mCgTCTO050332_MEM1, 512);
+		CopyMem((VOID*)(Fspmcfg->MemorySpdPtr030), mCgTCTO050332_MEM1, 512);
+		CopyMem((VOID*)(Fspmcfg->MemorySpdPtr100), mCgTCTO050332_MEM1, 512);
+		CopyMem((VOID*)(Fspmcfg->MemorySpdPtr110), mCgTCTO050332_MEM1, 512);	  
+		CopyMem((VOID*)(Fspmcfg->MemorySpdPtr120), mCgTCTO050332_MEM1, 512);
+		CopyMem((VOID*)(Fspmcfg->MemorySpdPtr130), mCgTCTO050332_MEM1, 512);	
+		}	      
+	}																																							//MOD000 ^
 }
 
 /**
@@ -816,6 +912,8 @@ DEBUG_CODE_END();
       case 0xF:
         ConfigureGpio (CDATA_NO_TAG, sizeof (mGpioTablePreMemTglHDdr4) / sizeof (mGpioTablePreMemTglHDdr4[0]), (UINT8*)mGpioTablePreMemTglHDdr4);
         break;
+	  case BoardIdTglCgTCTO:							//MOD000
+	  case BoardIdTglCgTCTL:							//MOD000		            
       case BoardIdTglUDdr4:
       case BoardIdTglULp4Type4:
       default:

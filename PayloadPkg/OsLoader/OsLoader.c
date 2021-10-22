@@ -1349,12 +1349,12 @@ PayloadMain (
       }
     }
 
-    if (DebugCodeEnabled () && (OsBootOptionList->RestrictedBoot == 0)) {
+//CONNYWERNER    if (DebugCodeEnabled () && (OsBootOptionList->RestrictedBoot == 0)) {
       // Restricted boot should not fall back to shell
       RunShell (0);
-    } else {
-      break;
-    }
+//CONNYWERNER    } else {
+//CONNYWERNER      break;
+//CONNYWERNER    }
   }
 
   CpuHalt (NULL);

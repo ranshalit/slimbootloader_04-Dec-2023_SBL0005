@@ -1,0 +1,177 @@
+#/** @file
+#
+#  Platform Configuration Delta File.
+#
+#  Copyright (c) 2021, Intel Corporation. All rights reserved.<BR>
+#  SPDX-License-Identifier: BSD-2-Clause-Patent
+#
+#
+#**/
+
+
+#
+# Delta configuration values for platform ID 0x0011
+#
+
+PLATFORMID_CFG_DATA.PlatformId           | 0x0011
+
+
+GEN_CFG_DATA.PayloadId                   | 'UEFI'
+GPIO_CFG_DATA.GpioPinConfig0_GPP_A12.GPIODirection_GPP_A12 | 11
+GPIO_CFG_DATA.GpioPinConfig0_GPP_A12.GPIOOutputState_GPP_A12 | 0
+GPIO_CFG_DATA.GpioPinConfig0_GPP_A12.GPIOInterruptConfig_GPP_A12 | 96
+GPIO_CFG_DATA.GpioPinConfig0_GPP_A12.GPIOResetConfig_GPP_A12 | 5
+GPIO_CFG_DATA.GpioPinConfig1_GPP_A12.GPIOElectricalCfg_GPP_A12 | 5
+GPIO_CFG_DATA.GpioPinConfig1_GPP_A12.GPIOLockConfig_GPP_A12 | 3
+GPIO_CFG_DATA.GpioPinConfig0_GPP_A14.GPIOPADMode_GPP_A14 | 5
+GPIO_CFG_DATA.GpioPinConfig0_GPP_A14.GPIODirection_GPP_A14 | 0
+GPIO_CFG_DATA.GpioPinConfig0_GPP_A14.GPIOOutputState_GPP_A14 | 0
+GPIO_CFG_DATA.GpioPinConfig0_GPP_A14.GPIOInterruptConfig_GPP_A14 | 0
+GPIO_CFG_DATA.GpioPinConfig0_GPP_A14.GPIOResetConfig_GPP_A14 | 0
+GPIO_CFG_DATA.GpioPinConfig1_GPP_A14.GPIOElectricalCfg_GPP_A14 | 0
+GPIO_CFG_DATA.GpioPinConfig0_GPP_A18.GPIOInterruptConfig_GPP_A18 | 96
+GPIO_CFG_DATA.GpioPinConfig0_GPP_A19.GPIOPADMode_GPP_A19 | 3
+GPIO_CFG_DATA.GpioPinConfig0_GPP_A19.GPIODirection_GPP_A19 | 0
+GPIO_CFG_DATA.GpioPinConfig0_GPP_A19.GPIOOutputState_GPP_A19 | 0
+GPIO_CFG_DATA.GpioPinConfig0_GPP_A19.GPIOInterruptConfig_GPP_A19 | 0
+GPIO_CFG_DATA.GpioPinConfig0_GPP_A19.GPIOResetConfig_GPP_A19 | 0
+GPIO_CFG_DATA.GpioPinConfig1_GPP_A19.GPIOElectricalCfg_GPP_A19 | 0
+GPIO_CFG_DATA.GpioPinConfig0_GPP_A20.GPIOPADMode_GPP_A20 | 3
+GPIO_CFG_DATA.GpioPinConfig0_GPP_A20.GPIODirection_GPP_A20 | 0
+GPIO_CFG_DATA.GpioPinConfig0_GPP_A20.GPIOOutputState_GPP_A20 | 0
+GPIO_CFG_DATA.GpioPinConfig0_GPP_A20.GPIOInterruptConfig_GPP_A20 | 0
+GPIO_CFG_DATA.GpioPinConfig0_GPP_A20.GPIOResetConfig_GPP_A20 | 0
+GPIO_CFG_DATA.GpioPinConfig1_GPP_A20.GPIOElectricalCfg_GPP_A20 | 0
+GPIO_CFG_DATA.GpioPinConfig0_GPP_B05.GPIOPADMode_GPP_B05 | 1
+GPIO_CFG_DATA.GpioPinConfig0_GPP_B05.GPIOHostSoftPadOwn_GPP_B05 | 3
+GPIO_CFG_DATA.GpioPinConfig0_GPP_B05.GPIODirection_GPP_B05 | 11
+GPIO_CFG_DATA.GpioPinConfig0_GPP_B05.GPIOOutputState_GPP_B05 | 0
+GPIO_CFG_DATA.GpioPinConfig0_GPP_B05.GPIOInterruptConfig_GPP_B05 | 1
+GPIO_CFG_DATA.GpioPinConfig0_GPP_B05.GPIOResetConfig_GPP_B05 | 5
+GPIO_CFG_DATA.GpioPinConfig0_GPP_B06.GPIOPADMode_GPP_B06 | 1
+GPIO_CFG_DATA.GpioPinConfig0_GPP_B06.GPIOHostSoftPadOwn_GPP_B06 | 3
+GPIO_CFG_DATA.GpioPinConfig0_GPP_B06.GPIODirection_GPP_B06 | 11
+GPIO_CFG_DATA.GpioPinConfig0_GPP_B06.GPIOOutputState_GPP_B06 | 0
+GPIO_CFG_DATA.GpioPinConfig0_GPP_B06.GPIOInterruptConfig_GPP_B06 | 1
+GPIO_CFG_DATA.GpioPinConfig0_GPP_B06.GPIOResetConfig_GPP_B06 | 5
+GPIO_CFG_DATA.GpioPinConfig0_GPP_B07.GPIOPADMode_GPP_B07 | 1
+GPIO_CFG_DATA.GpioPinConfig0_GPP_B07.GPIOHostSoftPadOwn_GPP_B07 | 3
+GPIO_CFG_DATA.GpioPinConfig0_GPP_B07.GPIODirection_GPP_B07 | 11
+GPIO_CFG_DATA.GpioPinConfig0_GPP_B07.GPIOOutputState_GPP_B07 | 0
+GPIO_CFG_DATA.GpioPinConfig0_GPP_B07.GPIOInterruptConfig_GPP_B07 | 1
+GPIO_CFG_DATA.GpioPinConfig0_GPP_B07.GPIOResetConfig_GPP_B07 | 5
+GPIO_CFG_DATA.GpioPinConfig0_GPP_B08.GPIOPADMode_GPP_B08 | 1
+GPIO_CFG_DATA.GpioPinConfig0_GPP_B08.GPIOHostSoftPadOwn_GPP_B08 | 3
+GPIO_CFG_DATA.GpioPinConfig0_GPP_B08.GPIODirection_GPP_B08 | 11
+GPIO_CFG_DATA.GpioPinConfig0_GPP_B08.GPIOOutputState_GPP_B08 | 0
+GPIO_CFG_DATA.GpioPinConfig0_GPP_B08.GPIOInterruptConfig_GPP_B08 | 1
+GPIO_CFG_DATA.GpioPinConfig0_GPP_B08.GPIOResetConfig_GPP_B08 | 5
+GPIO_CFG_DATA.GpioPinConfig0_GPP_B09.GPIOPADMode_GPP_B09 | 1
+GPIO_CFG_DATA.GpioPinConfig0_GPP_B09.GPIOHostSoftPadOwn_GPP_B09 | 3
+GPIO_CFG_DATA.GpioPinConfig0_GPP_B09.GPIODirection_GPP_B09 | 11
+GPIO_CFG_DATA.GpioPinConfig0_GPP_B09.GPIOOutputState_GPP_B09 | 0
+GPIO_CFG_DATA.GpioPinConfig0_GPP_B09.GPIOInterruptConfig_GPP_B09 | 1
+GPIO_CFG_DATA.GpioPinConfig0_GPP_B09.GPIOResetConfig_GPP_B09 | 5
+GPIO_CFG_DATA.GpioPinConfig0_GPP_B10.GPIOPADMode_GPP_B10 | 1
+GPIO_CFG_DATA.GpioPinConfig0_GPP_B10.GPIOHostSoftPadOwn_GPP_B10 | 3
+GPIO_CFG_DATA.GpioPinConfig0_GPP_B10.GPIODirection_GPP_B10 | 11
+GPIO_CFG_DATA.GpioPinConfig0_GPP_B10.GPIOOutputState_GPP_B10 | 0
+GPIO_CFG_DATA.GpioPinConfig0_GPP_B10.GPIOInterruptConfig_GPP_B10 | 1
+GPIO_CFG_DATA.GpioPinConfig0_GPP_B10.GPIOResetConfig_GPP_B10 | 5
+GPIO_CFG_DATA.GpioPinConfig0_GPP_B11.GPIOInterruptConfig_GPP_B11 | 96
+GPIO_CFG_DATA.GpioPinConfig0_GPP_B14.GPIOPADMode_GPP_B14 | 3
+GPIO_CFG_DATA.GpioPinConfig0_GPP_B14.GPIODirection_GPP_B14 | 11
+GPIO_CFG_DATA.GpioPinConfig0_GPP_B14.GPIOOutputState_GPP_B14 | 0
+GPIO_CFG_DATA.GpioPinConfig0_GPP_B14.GPIOInterruptConfig_GPP_B14 | 96
+GPIO_CFG_DATA.GpioPinConfig1_GPP_B14.GPIOLockConfig_GPP_B14 | 3
+GPIO_CFG_DATA.GpioPinConfig0_GPP_B15.GPIODirection_GPP_B15 | 11
+GPIO_CFG_DATA.GpioPinConfig0_GPP_B23.GPIOPADMode_GPP_B23 | 3
+GPIO_CFG_DATA.GpioPinConfig0_GPP_B23.GPIODirection_GPP_B23 | 11
+GPIO_CFG_DATA.GpioPinConfig0_GPP_B23.GPIOOutputState_GPP_B23 | 0
+GPIO_CFG_DATA.GpioPinConfig0_GPP_B23.GPIOInterruptConfig_GPP_B23 | 96
+GPIO_CFG_DATA.GpioPinConfig1_GPP_B23.GPIOLockConfig_GPP_B23 | 3
+GPIO_CFG_DATA.GpioPinConfig0_GPP_C05.GPIOPADMode_GPP_C05 | 3
+GPIO_CFG_DATA.GpioPinConfig0_GPP_C05.GPIODirection_GPP_C05 | 11
+GPIO_CFG_DATA.GpioPinConfig0_GPP_C05.GPIOOutputState_GPP_C05 | 0
+GPIO_CFG_DATA.GpioPinConfig0_GPP_C05.GPIOInterruptConfig_GPP_C05 | 96
+GPIO_CFG_DATA.GpioPinConfig1_GPP_C05.GPIOLockConfig_GPP_C05 | 3
+GPIO_CFG_DATA.GpioPinConfig0_GPP_C09.GPIOHostSoftPadOwn_GPP_C09 | 1
+GPIO_CFG_DATA.GpioPinConfig0_GPP_C09.GPIODirection_GPP_C09 | 5
+GPIO_CFG_DATA.GpioPinConfig0_GPP_C09.GPIOOutputState_GPP_C09 | 3
+GPIO_CFG_DATA.GpioPinConfig0_GPP_C09.GPIOInterruptConfig_GPP_C09 | 1
+GPIO_CFG_DATA.GpioPinConfig0_GPP_C09.GPIOResetConfig_GPP_C09 | 5
+GPIO_CFG_DATA.GpioPinConfig1_GPP_C09.GPIOLockConfig_GPP_C09 | 3
+GPIO_CFG_DATA.GpioPinConfig1_GPP_C09.GPIOSkip_GPP_C09 | 0
+GPIO_CFG_DATA.GpioPinConfig0_GPP_C11.GPIOHostSoftPadOwn_GPP_C11 | 3
+GPIO_CFG_DATA.GpioPinConfig0_GPP_C11.GPIOInterruptConfig_GPP_C11 | 1
+GPIO_CFG_DATA.GpioPinConfig1_GPP_C11.GPIOLockConfig_GPP_C11 | 3
+GPIO_CFG_DATA.GpioPinConfig0_GPP_E00.GPIOPADMode_GPP_E00 | 3
+GPIO_CFG_DATA.GpioPinConfig0_GPP_E00.GPIODirection_GPP_E00 | 11
+GPIO_CFG_DATA.GpioPinConfig0_GPP_E00.GPIOOutputState_GPP_E00 | 0
+GPIO_CFG_DATA.GpioPinConfig0_GPP_E00.GPIOInterruptConfig_GPP_E00 | 96
+GPIO_CFG_DATA.GpioPinConfig0_GPP_E00.GPIOResetConfig_GPP_E00 | 5
+GPIO_CFG_DATA.GpioPinConfig1_GPP_E00.GPIOLockConfig_GPP_E00 | 3
+GPIO_CFG_DATA.GpioPinConfig0_GPP_F14.GPIOHostSoftPadOwn_GPP_F14 | 3
+GPIO_CFG_DATA.GpioPinConfig0_GPP_F14.GPIODirection_GPP_F14 | 5
+GPIO_CFG_DATA.GpioPinConfig0_GPP_F14.GPIOInterruptConfig_GPP_F14 | 1
+GPIO_CFG_DATA.GpioPinConfig1_GPP_F14.GPIOLockConfig_GPP_F14 | 3
+GPIO_CFG_DATA.GpioPinConfig0_GPP_F15.GPIOHostSoftPadOwn_GPP_F15 | 3
+GPIO_CFG_DATA.GpioPinConfig0_GPP_F15.GPIODirection_GPP_F15 | 5
+GPIO_CFG_DATA.GpioPinConfig0_GPP_F15.GPIOInterruptConfig_GPP_F15 | 1
+GPIO_CFG_DATA.GpioPinConfig1_GPP_F15.GPIOLockConfig_GPP_F15 | 3
+PLAT_NAME_CFG_DATA.PlatformName          | 'TCTO'
+MEMORY_CFG_DATA.SpdAddressTable          | { 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }
+MEMORY_CFG_DATA.SpdDataSel000            | 0x1
+MEMORY_CFG_DATA.SpdDataSel010            | 0x1
+MEMORY_CFG_DATA.SpdDataSel020            | 0x1
+MEMORY_CFG_DATA.SpdDataSel030            | 0x1
+MEMORY_CFG_DATA.SpdDataSel100            | 0x1
+MEMORY_CFG_DATA.SpdDataSel110            | 0x1
+MEMORY_CFG_DATA.SpdDataSel120            | 0x1
+MEMORY_CFG_DATA.SpdDataSel130            | 0x1
+MEMORY_CFG_DATA.DqsMapCpu2DramMc0Ch1     | { 0x00, 0x01 }
+MEMORY_CFG_DATA.DqsMapCpu2DramMc0Ch3     | { 0x00, 0x01 }
+MEMORY_CFG_DATA.DqsMapCpu2DramMc1Ch0     | { 0x00, 0x01 }
+MEMORY_CFG_DATA.DqsMapCpu2DramMc1Ch2     | { 0x01, 0x00 }
+MEMORY_CFG_DATA.DqsMapCpu2DramMc1Ch3     | { 0x00, 0x01 }
+MEMORY_CFG_DATA.DqMapCpu2DramMc0Ch0      | { 0x02, 0x00, 0x03, 0x01, 0x06, 0x07, 0x04, 0x05, 0x08, 0x0d, 0x0e, 0x0f, 0x0c, 0x0b, 0x0a, 0x09 }
+MEMORY_CFG_DATA.DqMapCpu2DramMc0Ch1      | { 0x07, 0x04, 0x06, 0x05, 0x00, 0x03, 0x01, 0x02, 0x08, 0x0f, 0x0c, 0x09, 0x0e, 0x0a, 0x0d, 0x0b }
+MEMORY_CFG_DATA.DqMapCpu2DramMc0Ch2      | { 0x02, 0x00, 0x01, 0x03, 0x04, 0x07, 0x05, 0x06, 0x0e, 0x0d, 0x0c, 0x0f, 0x0b, 0x0a, 0x09, 0x08 }
+MEMORY_CFG_DATA.DqMapCpu2DramMc0Ch3      | { 0x04, 0x07, 0x06, 0x05, 0x03, 0x02, 0x00, 0x01, 0x0f, 0x0e, 0x08, 0x09, 0x0a, 0x0c, 0x0b, 0x0d }
+MEMORY_CFG_DATA.DqMapCpu2DramMc1Ch0      | { 0x03, 0x01, 0x02, 0x00, 0x04, 0x05, 0x06, 0x07, 0x0c, 0x0e, 0x0d, 0x0f, 0x0b, 0x0a, 0x09, 0x08 }
+MEMORY_CFG_DATA.DqMapCpu2DramMc1Ch1      | { 0x03, 0x04, 0x02, 0x05, 0x00, 0x06, 0x01, 0x07, 0x0d, 0x0c, 0x0b, 0x0a, 0x0e, 0x0f, 0x09, 0x08 }
+MEMORY_CFG_DATA.DqMapCpu2DramMc1Ch2      | { 0x0a, 0x0d, 0x0e, 0x0f, 0x0b, 0x0c, 0x09, 0x08, 0x07, 0x06, 0x05, 0x04, 0x00, 0x01, 0x02, 0x03 }
+MEMORY_CFG_DATA.DqMapCpu2DramMc1Ch3      | { 0x03, 0x07, 0x02, 0x05, 0x01, 0x00, 0x06, 0x04, 0x0e, 0x0c, 0x09, 0x08, 0x0f, 0x0a, 0x0b, 0x0d }
+MEMORY_CFG_DATA.DmaControlGuarantee      | 0x1
+MEMORY_CFG_DATA.PcieClkSrcUsage          | { 0x80, 0x08, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff }
+MEMORY_CFG_DATA.RMT                      | 0x00
+SILICON_CFG_DATA.DisplayFusaConfigEnable | 0x00
+SILICON_CFG_DATA.GraphicFusaConfigEnable | 0x00
+SILICON_CFG_DATA.OpioFusaConfigEnable    | 0x00
+SILICON_CFG_DATA.PsfFusaConfigEnable     | 0x0
+SILICON_CFG_DATA.EcEnable                | 0x00
+SILICON_CFG_DATA.PchHdaEnable            | 0x00
+SILICON_CFG_DATA.PortUsb20Enable.Usb2Port8 | 0
+SILICON_CFG_DATA.PortUsb20Enable.Usb2Port9 | 0
+SILICON_CFG_DATA.PortUsb20Enable.Usb2Port10 | 0
+SILICON_CFG_DATA.PortUsb20Enable.Usb2Port11 | 0
+SILICON_CFG_DATA.PortUsb20Enable.Usb2Port12 | 0
+SILICON_CFG_DATA.PortUsb20Enable.Usb2Port13 | 0
+SILICON_CFG_DATA.PortUsb20Enable.Usb2Port14 | 0
+SILICON_CFG_DATA.PortUsb20Enable.Usb2Port15 | 0
+GRAPHICS_CFG_DATA.PrimaryDisplay         | 0x0
+PLATFORM_CFG_DATA.PayloadSelGpio.PinGroup | 1
+PLATFORM_CFG_DATA.PayloadSelGpio.PinNumber | 15
+FEATURES_CFG_DATA.Features.MeasuredBoot  | 0
+FEATURES_CFG_DATA.Features.S0ix          | 1
+FEATURES_CFG_DATA.Features.FusaEnable    | 0
+BOOT_OPTION_CFG_DATA_0.SwPart_0          | 0
+BOOT_OPTION_CFG_DATA_0.FsType_0          | 0
+BOOT_OPTION_CFG_DATA_1.ImageType_1       | 0xFF
+BOOT_OPTION_CFG_DATA_1.BootDeviceType_1  | 2
+BOOT_OPTION_CFG_DATA_3.ImageType_3       | 0xFF
+BOOT_OPTION_CFG_DATA_4.HwPart_4          | 255
+BOOT_OPTION_CFG_DATA_4.FsType_4          | 2
+BOOT_OPTION_CFG_DATA_5.ImageType_5       | 0xFF
+CAPSULE_INFO_CFG_DATA.DevType            | 0
+PSD_CFG_DATA.EnablePsd                   | 0x0

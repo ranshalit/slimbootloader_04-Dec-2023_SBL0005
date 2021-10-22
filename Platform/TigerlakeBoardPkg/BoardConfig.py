@@ -48,8 +48,8 @@ class Board(BaseBoard):
 
         self.HAVE_FIT_TABLE       = 1
         self.HAVE_VBT_BIN         = 1
-        self.HAVE_VERIFIED_BOOT   = 1
-        self.HAVE_MEASURED_BOOT   = 1
+        self.HAVE_VERIFIED_BOOT   = 0
+        self.HAVE_MEASURED_BOOT   = 0
         self.HAVE_ACPI_TABLE      = 1
         self.HAVE_PSD_TABLE       = 1
         self.ENABLE_VTD           = 1
@@ -57,14 +57,15 @@ class Board(BaseBoard):
         self.ENABLE_SOURCE_DEBUG  = 0
         # If ENABLE_SOURCE_DEBUG is disabled, SKIP_STAGE1A_SOURCE_DEBUG will be ignored
         self.SKIP_STAGE1A_SOURCE_DEBUG  = 0
-        self.ENABLE_SPLASH        = 1
+        self.ENABLE_SPLASH        = 0
         self.ENABLE_FRAMEBUFFER_INIT    = 1
         # 1: To read ambient temperature at boot time 0: Disable the feature
         self.ENABLE_DTS           = 1
         self.ENABLE_FAST_BOOT     = 0
-        self.HAVE_FUSA            = 1
+        self.HAVE_FUSA            = 0
         # 0: Disable  1: Enable  2: Auto (disable for UEFI payload, enable for others)
         self.ENABLE_SMM_REBASE     = 2
+        self.ENABLE_GRUB_CONFIG    = 1		#CONNYWERNER
 
         if self.HAVE_FIT_TABLE:
             self.FIT_ENTRY_MAX_NUM  = 10
@@ -117,7 +118,7 @@ class Board(BaseBoard):
 
         self.ENABLE_FWU           = 1
         self.ENABLE_SMBIOS        = 1
-        self.ENABLE_CSME_UPDATE   = 1
+        self.ENABLE_CSME_UPDATE   = 0
 
         # CSME update library is required to enable this option and will be available as part of CSME kit
         self.BUILD_CSME_UPDATE_DRIVER   = 0
@@ -214,7 +215,7 @@ class Board(BaseBoard):
         # Cfg data dlt files for internal boards could also put into external cfg data if want to update cfg data for these platforms
         # for test purpose. Based on the platform id, relevant data is populated for each platform.
         self._CFGDATA_INT_FILE = []
-        self._CFGDATA_EXT_FILE = [self._generated_cfg_file_prefix + 'CfgData_Int_Tglu_Ddr4.dlt', self._generated_cfg_file_prefix  + 'CfgData_Int_Tglu_DdrLp4.dlt', self._generated_cfg_file_prefix  + 'CfgData_Int_Tglh_Ddr4.dlt', self._generated_cfg_file_prefix + 'CfgDataExt_Upx11.dlt']
+        self._CFGDATA_EXT_FILE = [self._generated_cfg_file_prefix + 'CfgData_Int_Tglu_Ddr4.dlt', self._generated_cfg_file_prefix  + 'CfgData_Int_Tglu_DdrLp4.dlt', self._generated_cfg_file_prefix  + 'CfgData_Int_Tglh_Ddr4.dlt', self._generated_cfg_file_prefix + 'CfgDataExt_Upx11.dlt', self._generated_cfg_file_prefix + 'CfgData_Int_Tglu_Cg_TCTL.dlt', self._generated_cfg_file_prefix + 'CfgData_Int_Tglu_Cg_TCTO.dlt']
 
         # If mulitple VBT table support is required, list them as:
         #   {VbtImageId1 : VbtFileName1, VbtImageId2 : VbtFileName2, ...}

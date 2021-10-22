@@ -19,6 +19,7 @@
 #include <GpioConfig.h>
 #include <GpioPinsVer2Lp.h>
 #include <Library/ConfigDataLib.h>
+#include <PlatformBoardId.h>
 
 #define UCODE_REGION_BASE   FixedPcdGet32(PcdUcodeBase)
 #define UCODE_REGION_SIZE   FixedPcdGet32(PcdUcodeSize)
@@ -84,6 +85,7 @@ EarlyPlatformDataCheck (
 
   // Stitching process might pass some plafform specific data.
   StitchData = (STITCH_DATA *)(UINTN)0xFFFFFFF4;
+/*
   if (StitchData->Marker != 0xAA) {
     // PlatformID will be deferred to be detected
     SetDebugPort ( PcdGet8 (PcdDebugPortNumber));
@@ -93,6 +95,9 @@ EarlyPlatformDataCheck (
       SetPlatformId (StitchData->PlatformId);
     }
   }
+*/
+  SetDebugPort (0x03);				// External (cBC UART) 57600 8 data bits, no parity, 1 stop bit, no flow control
+  SetPlatformId (BoardIdTglCgTCTO);	// congatec TCTO
 }
 
 /**

@@ -1,0 +1,1 @@
+python BuildLoader.py clean
