@@ -76,7 +76,6 @@ class Board(BaseBoard):
         self.HAVE_FUSA            = 0
         # 0: Disable  1: Enable  2: Auto (disable for UEFI payload, enable for others)
         self.ENABLE_SMM_REBASE     = 2
-        self.ENABLE_GRUB_CONFIG    = 1		#CONNYWERNER
 
         # Allow boot through GRUB config
         self.ENABLE_GRUB_CONFIG   = 1
