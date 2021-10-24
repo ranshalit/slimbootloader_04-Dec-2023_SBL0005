@@ -1754,7 +1754,7 @@ SaveNvsData (
     DEBUG ((DEBUG_INFO, "MRC region size (0x%x) is less than NVS data\n", NvsSize));
     return EFI_OUT_OF_RESOURCES;
   }
-DEBUG ((DEBUG_INFO, "Buffer: (0x%x) Address: (0x%x)\n", Buffer, Address));	//CONNYWERNER
+
   //
   // Compare input data against the stored MRC training data
   // if they match, no need to update again.

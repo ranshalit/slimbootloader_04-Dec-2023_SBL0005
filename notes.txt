@@ -51,6 +51,11 @@ For TCTO:
 		python BuildLoader.py build tgl -p "OsLoader.efi:LLDR:Lz4;UefiPld.fd:UEFI:Lzma" -r
 		python Platform/TigerlakeBoardPkg/Script/StitchLoader.py -i BVTOR011.bin -s Outputs/tgl/SlimBootloader.bin -o sbl_tgl_Cg_TCTO.bin
 
+	Release build with UEFI payload withouth UEFI shell:	
+		python BuildLoader.py build tgl -p "OsLoader.efi:LLDR:Lz4;UefiPld_no_shell.fd:UEFI:Lzma" -r
+		python Platform/TigerlakeBoardPkg/Script/StitchLoader.py -i BVTOR011.bin -s Outputs/tgl/SlimBootloader.bin -o sbl_tgl_Cg_TCTO.bin
+
+
 	To modify configuration:
 		python BootloaderCorePkg/Tools/ConfigEditor.py
 		File->Open Config YAML file->\SBL\slimbootloader\Platform\TigerlakeBoardPkg\CfgData\CfgDataDef.yaml
