@@ -14,22 +14,13 @@ typedef struct {
   LOADED_IMAGE           *LoadedImageList[LoadImageTypeMax];
 } LOADED_IMAGES_INFO;
 
-/*
+
 STATIC CONST CHAR16  *mConfigFileName[3] = {
   L"config.cfg",
   L"boot/grub/grub.cfg",
   L"EFI/BOOT/grub.cfg"
 };
-*/
-//CONNYWERNER v
-STATIC CONST CHAR16  *mConfigFileName[4] = {
-  L"config.cfg",
-  L"boot/grub/grub.cfg",
-  L"boot/grub2/grub.cfg",
-  L"EFI/BOOT/grub.cfg"
-};
 
-//CONNYWERNER ^
 
 /**
   Get boot image from a IFWI container component

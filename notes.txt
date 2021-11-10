@@ -8,8 +8,8 @@ To create keys in SBL\slimbootloader\Keys directory (only needs to be done once)
 	python BootloaderCorePkg\Tools\GenerateKeys.py -k Keys
 	set SBL_KEY_DIR=Keys
 
-Copy existing TCTL BIOS BVTLR011.bin to SBL\slimbootloader
-Copy existing TCTO BIOS BVTOR011.bin to SBL\slimbootloader
+Copy existing TCTL BIOS BVTLRx11.bin to SBL\slimbootloader
+Copy existing TCTO BIOS BVTORx11.bin to SBL\slimbootloader
 Copy existing UEFI payload to SBL\slimbootloader\PayloadPkg\PayloadBins\UefiPld.fd
 
 Create new configuration delta file for board (only needs to be done once):
@@ -25,8 +25,20 @@ For TCTL:
 		SetDebugPort (0x03);			// External (cBC UART) 57600 8 data bits, no parity, 1 stop bit, no flow control
 		SetPlatformId (BoardIdTglCgTCTL);	// congatec TCTL
 
-	To build:
-		python BuildLoader.py build tgl -p "OsLoader.efi:LLDR:Lz4;UefiPld.fd:UEFI:Lzma"
+	Debug build with debug UEFI payload:
+		python BuildLoader.py build tgl -p "OsLoader.efi:LLDR:Lz4;UefiPld_debug.fd:UEFI:Lzma"
+		python Platform/TigerlakeBoardPkg/Script/StitchLoader.py -i BVTLR011.bin -s Outputs/tgl/SlimBootloader.bin -o sbl_tgl_Cg_TCTL.bin
+		
+	Release build with UEFI payload:	
+		python BuildLoader.py build tgl -p "OsLoader.efi:LLDR:Lz4;UefiPld.fd:UEFI:Lzma" -r
+		python Platform/TigerlakeBoardPkg/Script/StitchLoader.py -i BVTLR011.bin -s Outputs/tgl/SlimBootloader.bin -o sbl_tgl_Cg_TCTL.bin
+
+	Release build with UEFI payload without UEFI shell:	
+		python BuildLoader.py build tgl -p "OsLoader.efi:LLDR:Lz4;UefiPld_no_shell.fd:UEFI:Lzma" -r
+		python Platform/TigerlakeBoardPkg/Script/StitchLoader.py -i BVTLR011.bin -s Outputs/tgl/SlimBootloader.bin -o sbl_tgl_Cg_TCTL.bin
+
+	Release build with integrated OsLoader only :	
+		python BuildLoader.py build tgl -r
 		python Platform/TigerlakeBoardPkg/Script/StitchLoader.py -i BVTLR011.bin -s Outputs/tgl/SlimBootloader.bin -o sbl_tgl_Cg_TCTL.bin
 
 	To modify configuration:
@@ -51,10 +63,13 @@ For TCTO:
 		python BuildLoader.py build tgl -p "OsLoader.efi:LLDR:Lz4;UefiPld.fd:UEFI:Lzma" -r
 		python Platform/TigerlakeBoardPkg/Script/StitchLoader.py -i BVTOR011.bin -s Outputs/tgl/SlimBootloader.bin -o sbl_tgl_Cg_TCTO.bin
 
-	Release build with UEFI payload withouth UEFI shell:	
+	Release build with UEFI payload without UEFI shell:	
 		python BuildLoader.py build tgl -p "OsLoader.efi:LLDR:Lz4;UefiPld_no_shell.fd:UEFI:Lzma" -r
 		python Platform/TigerlakeBoardPkg/Script/StitchLoader.py -i BVTOR011.bin -s Outputs/tgl/SlimBootloader.bin -o sbl_tgl_Cg_TCTO.bin
 
+	Release build with integrated OsLoader only :	
+		python BuildLoader.py build tgl -r
+		python Platform/TigerlakeBoardPkg/Script/StitchLoader.py -i BVTOR011.bin -s Outputs/tgl/SlimBootloader.bin -o sbl_tgl_Cg_TCTO.bin
 
 	To modify configuration:
 		python BootloaderCorePkg/Tools/ConfigEditor.py

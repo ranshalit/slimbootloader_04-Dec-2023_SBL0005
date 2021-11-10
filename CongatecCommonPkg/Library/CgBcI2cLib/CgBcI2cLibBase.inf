@@ -1,0 +1,20 @@
+[Defines]
+    INF_VERSION = 0x00010015
+    VERSION_STRING = 1.0
+    BASE_NAME = CgBcI2cLibBase
+    MODULE_TYPE = BASE
+    FILE_GUID = 1692bdd5-dd48-4bf9-b335-3773db986bc4
+    LIBRARY_CLASS = CgBcI2cLib
+
+
+[Sources.common]
+    CgBcI2cLibBase.c
+
+[LibraryClasses]
+    CgBcCommandLib
+    BaseMemoryLib
+    DebugLib
+
+[Packages]
+    MdePkg/MdePkg.dec
+    CongatecCommonPkg/CongatecCommonPkg.dec

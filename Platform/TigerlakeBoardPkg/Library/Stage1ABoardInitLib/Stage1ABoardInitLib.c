@@ -20,11 +20,13 @@
 #include <GpioPinsVer2Lp.h>
 #include <Library/ConfigDataLib.h>
 #include <PlatformBoardId.h>
+#include <Library/CgInitializationLib.h>
 
 #define UCODE_REGION_BASE   FixedPcdGet32(PcdUcodeBase)
 #define UCODE_REGION_SIZE   FixedPcdGet32(PcdUcodeSize)
 #define CODE_REGION_BASE    0xFFD00000
 #define CODE_REGION_SIZE    0x00300000
+
 
 const
 FSPT_UPD TempRamInitParams = {
@@ -39,8 +41,8 @@ FSPT_UPD TempRamInitParams = {
     .CodeRegionBase        = CODE_REGION_BASE,
     .CodeRegionSize        = CODE_REGION_SIZE,
     .Reserved              = {0},
-  },
-  .FsptConfig = {
+  }, 
+  .FsptConfig = {  
     .PcdSerialIoUartDebugEnable = 1,
     .PcdSerialIoUartNumber      = FixedPcdGet32 (PcdDebugPortNumber) < PCH_MAX_SERIALIO_UART_CONTROLLERS ? \
                                     FixedPcdGet32 (PcdDebugPortNumber) : 2,
@@ -58,6 +60,25 @@ FSPT_UPD TempRamInitParams = {
     .PcdSerialIoUartCtsPinMux   = 0,
     .PcdLpcUartDebugEnable      = 1,
   },
+ /* CGMOD000: option ?
+  .FsptConfig = {  
+    .PcdSerialIoUartDebugEnable = 0,
+    .PcdSerialIoUartNumber      = 0,
+    .PcdSerialIoUartMode        = 0, // SerialIoUartSkipInit, let SBL init UART
+    .PcdSerialIoUartBaudRate    = 0,
+    .PcdPciExpressBaseAddress   = 0,
+    .PcdPciExpressRegionLength  = 0,
+    .PcdSerialIoUartParity      = 0, // NoParity
+    .PcdSerialIoUartDataBits    = 0,
+    .PcdSerialIoUartStopBits    = 0,
+    .PcdSerialIoUartAutoFlow    = 0,
+    .PcdSerialIoUartRxPinMux    = 0,
+    .PcdSerialIoUartTxPinMux    = 0,
+    .PcdSerialIoUartRtsPinMux   = 0,
+    .PcdSerialIoUartCtsPinMux   = 0,
+    .PcdLpcUartDebugEnable      = 0,
+  },
+  */
   .UpdTerminator = 0x55AA,
 };
 
@@ -96,8 +117,38 @@ EarlyPlatformDataCheck (
     }
   }
 */
+//CGMOD000 v
+
   SetDebugPort (0x03);				// External (cBC UART) 57600 8 data bits, no parity, 1 stop bit, no flow control
   SetPlatformId (BoardIdTglCgTCTO);	// congatec TCTO
+//  SetPlatformId (BoardIdTglCgTCTL);	// congatec TCTL
+
+
+//#if defined(CG_BC_BEHIND_ESPI_BRIDGE) && CG_BC_BEHIND_ESPI_BRIDGE == 1
+//#if (defined(CGBC_UART0_SUPPORT) && CGBC_UART0_SUPPORT == 1) || (defined(CGBC_UART1_SUPPORT) && CGBC_UART1_SUPPORT == 1)
+    // Initial support for ECE1200 eSPI to LPC bridge as used on TCTL and TCTO
+    // See Intel doc 620778 tgl ComExpress Mdoule PoC
+    IoWrite8(0x8c, 0x55); // Enable configuration mode in ECE1200
+    IoWrite8(0x8c, 0x07); // Device Select
+    IoWrite8(0x8d, 0x01); // Device 0x00 = eSPI 0x01 = Lpc
+    
+    IoWrite8(0x8c, 0x40); // SERIRQ_Enable
+    // BIT[7] SIRQ_EN 0/1 (default 0)
+    // BIT[6] SIRQ_MD 0: Quiet Mode 1: Continuous Mode (hardware default 0)
+    // BIT[5..2] FORMAT: Read only register, default 0100
+    // BIT[1..0] Start Pules Width 00: 4 clocks 01: 6 clocks 10: 8 clocks 11: reserved
+    IoWrite8(0x8d, 0xD0); // First set SIRQ_EN and SIRQ_MD both to 1 to initialize SERIRQ functionality (see 6.8.4 in ECE1200 manual) 
+    IoWrite8(0x8d, 0x10);        // Then set both to 0 again and after that set what is configured in setup
+    IoWrite8(0x8d, (0x10 | 0xC0)); // SIRQ_EN=1 SIRQ_MD=1 FORMAT=0100(default) START_PW=00(default)
+    
+    IoWrite8(0x8c, 0x3C); // CLKRUN Control
+    IoWrite8(0x8d, 0x01); // CLKRUN Enabled
+    
+    IoWrite8(0x8c, 0xAA); // Disable configuration mode in ECE1200
+//#endif // CGBC_UART0_SUPPORT || CGBC_UART1_SUPPORT
+//#endif // CG_BC_BEHIND_ESPI_BRIDGE
+//CGMOD000 ^
+
 }
 
 /**
@@ -132,6 +183,8 @@ BoardInit (
 
     PlatformHookSerialPortInitialize ();
     SerialPortInitialize ();
+
+    InitializeCgbc();	// CGMOD000: May be moved to stage 1B for easier debugging
 
     // Enlarge the code cache region to cover full flash for non-BootGuard case only
     if ((AsmReadMsr64(MSR_BOOT_GUARD_SACM_INFO) & B_BOOT_GUARD_SACM_INFO_NEM_ENABLED) == 0) {

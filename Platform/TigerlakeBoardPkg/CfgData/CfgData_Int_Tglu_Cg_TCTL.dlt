@@ -137,6 +137,7 @@ BOOT_OPTION_CFG_DATA_3.ImageType_3       | 0xFF
 BOOT_OPTION_CFG_DATA_4.HwPart_4          | 255
 BOOT_OPTION_CFG_DATA_4.SwPart_4          | 0
 BOOT_OPTION_CFG_DATA_4.FsType_4          | 0
+BOOT_OPTION_CFG_DATA_4.BootImage_4       | 'container.bin'
 BOOT_OPTION_CFG_DATA_5.ImageType_5       | 0xFF
 CAPSULE_INFO_CFG_DATA.DevType            | 0
 PSD_CFG_DATA.EnablePsd                   | 0x0

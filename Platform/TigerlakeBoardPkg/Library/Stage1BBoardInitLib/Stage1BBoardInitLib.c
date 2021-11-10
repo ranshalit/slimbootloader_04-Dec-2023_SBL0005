@@ -39,6 +39,7 @@
 #include <Library/ResetSystemLib.h>
 //CGMOD000v
 #include <cgPeiSpdTables.h>
+#include <Library/CgInitializationLib.h>
 //CGMOD000^
 
 CONST PLT_DEVICE  mPlatformDevices[]= {
@@ -882,6 +883,7 @@ BoardInit (
 
   switch (InitPhase) {
   case PreConfigInit:
+//    InitializeCgbc();	//CGMOD000: May be moved here from stage 1A for easier debugging
 DEBUG_CODE_BEGIN();
     UINT32  Data;
 
