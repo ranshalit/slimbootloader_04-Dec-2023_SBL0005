@@ -142,6 +142,8 @@ CHAR8 *mBoardIdIndex[] = {
   "TigerLake U LPDDR4/4x T4 RVP",          // 0x03
   "TigerLake H DDR4 SODIMM RVP",           // 0x21 or 0xF
   "Up Xtreme i11 DDR4 SODIMM",             // 0x04
+  "conga-TC570r",						   										// MOD000 				
+  "conga-TC570",						   										// MOD000 
 };
 
 //
@@ -556,19 +558,37 @@ InitializeSmbiosInfo (
   // SMBIOS_TYPE_BIOS_INFORMATION
   //
   AddSmbiosTypeString (&TempSmbiosStrTbl[Index++], SMBIOS_TYPE_BIOS_INFORMATION,
-    1, "Intel Corporation");
+    1, "Intel Corporation");   
   if (VerInfoTbl != NULL) {
-    AsciiSPrint (TempStrBuf, sizeof (TempStrBuf),
-      "SB_TGL.%03d.%03d.%03d.%03d.%03d.%05d.%c-%016lX%a\0",
-      VerInfoTbl->ImageVersion.SecureVerNum,
-      VerInfoTbl->ImageVersion.CoreMajorVersion,
-      VerInfoTbl->ImageVersion.CoreMinorVersion,
-      VerInfoTbl->ImageVersion.ProjMajorVersion,
-      VerInfoTbl->ImageVersion.ProjMinorVersion,
-      VerInfoTbl->ImageVersion.BuildNumber,
-      VerInfoTbl->ImageVersion.BldDebug ? 'D' : 'R',
-      VerInfoTbl->SourceVersion,
-      VerInfoTbl->ImageVersion.Dirty ? "-dirty" : "");
+    switch (GetPlatformId ()) {								//MOD000: Adapted SMBIOS BIOS version to match Rafael's input and CGOS Direct requirements v
+	  case BoardIdTglCgTCTO:							
+		AsciiSPrint (TempStrBuf, sizeof (TempStrBuf),
+		"TCTO_SBL.%02d.%02d\0",
+		VerInfoTbl->ImageVersion.ProjMajorVersion,
+		VerInfoTbl->ImageVersion.ProjMinorVersion);
+		break;
+		
+      case BoardIdTglCgTCTL:
+        AsciiSPrint (TempStrBuf, sizeof (TempStrBuf),
+		"TCTL_SBL.%02d.%02d\0",
+		VerInfoTbl->ImageVersion.ProjMajorVersion,
+		VerInfoTbl->ImageVersion.ProjMinorVersion);
+		break;										
+
+      default:
+		AsciiSPrint (TempStrBuf, sizeof (TempStrBuf),
+		"SB_TGL.%03d.%03d.%03d.%03d.%03d.%05d.%c-%016lX%a\0",
+		VerInfoTbl->ImageVersion.SecureVerNum,
+		VerInfoTbl->ImageVersion.CoreMajorVersion,
+		VerInfoTbl->ImageVersion.CoreMinorVersion,
+		VerInfoTbl->ImageVersion.ProjMajorVersion,
+		VerInfoTbl->ImageVersion.ProjMinorVersion,
+		VerInfoTbl->ImageVersion.BuildNumber,
+		VerInfoTbl->ImageVersion.BldDebug ? 'D' : 'R',
+		VerInfoTbl->SourceVersion,
+		VerInfoTbl->ImageVersion.Dirty ? "-dirty" : "");
+		break;
+    }    													//MOD000 ^	  
   } else {
     AsciiSPrint (TempStrBuf, sizeof (TempStrBuf), "%a\0", "Unknown");
   }
@@ -599,8 +619,10 @@ InitializeSmbiosInfo (
   //
   // SMBIOS_TYPE_BASEBOARD_INFORMATION
   //
-  AddSmbiosTypeString (&TempSmbiosStrTbl[Index++], SMBIOS_TYPE_BASEBOARD_INFORMATION,
-    1, "Intel Corporation");
+//MOD000  AddSmbiosTypeString (&TempSmbiosStrTbl[Index++], SMBIOS_TYPE_BASEBOARD_INFORMATION,
+//MOD000    1, "Intel Corporation");
+  AddSmbiosTypeString (&TempSmbiosStrTbl[Index++], SMBIOS_TYPE_BASEBOARD_INFORMATION,		//MOD000
+    1, "congatec");																			//MOD000
   switch (GetPlatformId ()) {
     case BoardIdTglUDdr4:
       BrdIdx = 1;
@@ -615,6 +637,12 @@ InitializeSmbiosInfo (
     case BoardIdTglUpxi11:
       BrdIdx = 4;
       break;
+	case BoardIdTglCgTCTO:							//MOD000 v
+	  BrdIdx = 5;
+      break;
+	case BoardIdTglCgTCTL:							      
+	  BrdIdx = 6;
+      break;										//MOD000 ^
     default:
       BrdIdx = 0;
       break;

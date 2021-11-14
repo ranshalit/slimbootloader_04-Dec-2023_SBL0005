@@ -117,9 +117,8 @@ EarlyPlatformDataCheck (
     }
   }
 */
-//CGMOD000 v
-
-  SetDebugPort (0x03);				// External (cBC UART) 57600 8 data bits, no parity, 1 stop bit, no flow control
+//CGMOD000 v			
+  SetDebugPort (0x04);				// External (cBC UART) 115200 8 data bits, no parity, 1 stop bit, no flow control
   SetPlatformId (BoardIdTglCgTCTO);	// congatec TCTO
 //  SetPlatformId (BoardIdTglCgTCTL);	// congatec TCTL
 

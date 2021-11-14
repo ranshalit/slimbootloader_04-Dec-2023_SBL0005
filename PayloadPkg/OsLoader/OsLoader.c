@@ -1355,6 +1355,7 @@ PayloadMain (
 
 //CONNYWERNER    if (DebugCodeEnabled () && (OsBootOptionList->RestrictedBoot == 0)) {
       // Restricted boot should not fall back to shell
+      PrintLinuxMeasurePoint();	//CONNYWERNER
       RunShell (0);
 //CONNYWERNER    } else {
 //CONNYWERNER      break;
