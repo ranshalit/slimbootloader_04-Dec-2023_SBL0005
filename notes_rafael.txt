@@ -206,7 +206,12 @@ In case the carrier Super I/O UARTs should be used, please deactivate the module
 by the on module congatec board controller. Simply comment the line "Status = ConfigureCgbcUarts();"
 in CgInitializationLib.c.
 
+In order to reduce the 'pre-BIOS/SBL' startup delay, a sepcial congatec Board Controller firmware
+version GEN5P908 should be used and programmed while still running the congatec standard BIOS.
 
+Current implemtations are rather full featured and setting up all HW interfaces (except for lengthy Audio codec
+verbtable init).
+There is most likely room for further optimization if needed.
 
 
 Pre-built binaries:
