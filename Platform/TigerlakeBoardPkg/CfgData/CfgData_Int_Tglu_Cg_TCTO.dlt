@@ -119,9 +119,13 @@ SILICON_CFG_DATA.GraphicFusaConfigEnable | 0x00
 SILICON_CFG_DATA.OpioFusaConfigEnable    | 0x00
 SILICON_CFG_DATA.PsfFusaConfigEnable     | 0x0
 SILICON_CFG_DATA.Cx                      | 0x00
+SILICON_CFG_DATA.PchDmiAspmCtrl          | 0x00
+SILICON_CFG_DATA.PcieRpAspm              | { 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }
 SILICON_CFG_DATA.RenderStandby           | 0x0
+SILICON_CFG_DATA.ITbtPcieRootPortEn      | { 0x00, 0x00, 0x00, 0x00 }
 SILICON_CFG_DATA.PmSupport               | 0x0
 SILICON_CFG_DATA.CpuPcieClockGating      | 0x0
+SILICON_CFG_DATA.CpuPcieRpAspm           | { 0x00, 0x00, 0x00, 0x00 }
 SILICON_CFG_DATA.XdciEnable              | 0x0
 SILICON_CFG_DATA.EcEnable                | 0x00
 SILICON_CFG_DATA.PchHdaEnable            | 0x00
@@ -138,16 +142,14 @@ PLATFORM_CFG_DATA.PayloadSelGpio.PinGroup | 1
 PLATFORM_CFG_DATA.PayloadSelGpio.PinNumber | 15
 FEATURES_CFG_DATA.Features.MeasuredBoot  | 0
 FEATURES_CFG_DATA.Features.FusaEnable    | 0
-BOOT_OPTION_CFG_DATA_0.SwPart_0          | 0
-BOOT_OPTION_CFG_DATA_0.FsType_0          | 0
+BOOT_OPTION_CFG_DATA_0.BootFlags_0       | 0
+BOOT_OPTION_CFG_DATA_0.BootDeviceType_0  | 0
+BOOT_OPTION_CFG_DATA_0.HwPart_0          | 255
 BOOT_OPTION_CFG_DATA_1.ImageType_1       | 0xFF
-BOOT_OPTION_CFG_DATA_1.BootDeviceType_1  | 2
-BOOT_OPTION_CFG_DATA_2.ImageType_2       | 255
+BOOT_OPTION_CFG_DATA_2.BootFlags_2       | 0
 BOOT_OPTION_CFG_DATA_3.ImageType_3       | 0xFF
-BOOT_OPTION_CFG_DATA_4.HwPart_4          | 255
-BOOT_OPTION_CFG_DATA_4.SwPart_4          | 0
-BOOT_OPTION_CFG_DATA_4.FsType_4          | 0
-BOOT_OPTION_CFG_DATA_4.BootImage_4       | 'container.bin'
+BOOT_OPTION_CFG_DATA_4.BootFlags_4       | 0
+BOOT_OPTION_CFG_DATA_4.BootDeviceType_4  | 5
 BOOT_OPTION_CFG_DATA_5.ImageType_5       | 0xFF
 CAPSULE_INFO_CFG_DATA.DevType            | 0
 PSD_CFG_DATA.EnablePsd                   | 0x0

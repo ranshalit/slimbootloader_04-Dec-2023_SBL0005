@@ -88,14 +88,14 @@ EFI_STATUS ConfigureCgbcUarts(VOID)
     CGBC_CMD_COMX_CFG_IN ConfigInStruct0 =  {   CGBC_CMD_COMX_CFG,
                                                 0xD4,	// IRQ4	//	0xC0,	// No IRQ	// 0x00,	// read only
                                                 0x03F8,
-                                                57600,
+                                                115200,
                                                 3,  
                                                 0
                                             };
     CGBC_CMD_COMX_CFG_IN ConfigInStruct1 =   {  CGBC_CMD_COMX_CFG,
                                                 0xD3 | BIT5,	// IRQ3	// 0xC0 | BIT5,	// No IRQ	// 0x00 | BIT5,	// read only
                                                 0x02F8,
-                                                57600,
+                                                115200,
                                                 3,  
                                                 0
                                             };

@@ -24,8 +24,8 @@ class Board(BaseBoard):
         super(Board, self).__init__(*args, **kwargs)
 
         self.VERINFO_IMAGE_ID       = 'SBL_TGL'
-        self.VERINFO_PROJ_MAJOR_VER = 1
-        self.VERINFO_PROJ_MINOR_VER = 3
+        self.VERINFO_PROJ_MAJOR_VER = 0		#1	#MOD000: We use this as major BIOS version number (2 digits; 0-9); SMBIOS/dmidecode BIOS version
+        self.VERINFO_PROJ_MINOR_VER = 1		#3	#MOD000: We use this as minor BIOS version number (2 digits; 0-9)
         self.VERINFO_SVN            = 1
         self.VERINFO_BUILD_DATE     = time.strftime("%m/%d/%Y")
 
@@ -198,7 +198,7 @@ class Board(BaseBoard):
         if self.NON_REDUNDANT_SIZE < Non_Redundant_Components_Size:
             raise Exception ('Non redundant region size 0x%x is smaller than required components size 0x%x!' % (self.NON_REDUNDANT_SIZE, Non_Redundant_Components_Size))
 
-        self.PLD_HEAP_SIZE        = 0x08000000
+        self.PLD_HEAP_SIZE        = 0x10000000	#CGMOD000: PLD_HEAP_SIZE = initrd size + kernel size + 32MB
         self.PLD_STACK_SIZE       = 0x00020000
         self.PLD_RSVD_MEM_SIZE    = 0x00500000
 
