@@ -176,7 +176,7 @@ specified partition (see legacy boot):
 - 'boot/grub/grub.cfg'
    or
   'EFI/BOOT/grub.cfg'
-  If found, standard grub based Linux boot is executed. Works e.g. with ubuntu 21.04 standard installation
+  If found, standard grub based Linux boot is executed. Works e.g. with ubuntu 21.10 standard installation
 
 - config.cfg (specify 
 - vmlinuz, initrd
@@ -215,8 +215,15 @@ Pre-built binaries:
 -------------------
 
 1.
-- TCTL_SBL0001_UEFI.BIN
-- TCTO_SBL0001_UEFI.BIN
+- TCTL_SBL0000_UEFI.BIN
+
+Slim Bootloader release build version with UEFI payload. Mainly for installation / setup verification. Should boot any
+standard OS from USB, NVMe and SATA.
+Use:
+BUILD_TCTx_UEFI.bat
+
+2.
+- TCTL_SBL0000_UEFI.BIN
 
 Slim Bootloader release build version with UEFI payload. Mainly for installation / setup verification. Should boot any
 standard OS from USB, NVMe and SATA.
@@ -224,9 +231,8 @@ Use:
 BUILD_TCTx_UEFI.bat
 
 
-2. 
-- TCTL_SBL0001.BIN
-- TCTO_SBL0001.BIN
+3. 
+- TCTL_SBL0000_UEFI_DBG.BIN
 
 Slim Bootloader release build version using Slim Bootloader integrated OsLoader for OS boot only.
 Still contains minimal serial console output (3F8h/IRQ4 - COM0) for boot verification.
@@ -234,9 +240,8 @@ Output may be removed for further boot time optimization.
 Use:
 BUILD_TCTx.bat
 
-3. 
-- TCTL_SBL0001_DBG.BIN
-- TCTO_SBL0001_DBG.BIN
+4. 
+- TCTL_SBL0000_DBG.BIN
 
 Slim Bootloader debug build version using Slim Bootloader integrated OsLoader for OS boot only.
 Provides more serial console output (3F8h/IRQ4 - COM0) and access to the SBL shell via serial port. 

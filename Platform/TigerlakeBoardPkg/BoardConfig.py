@@ -25,8 +25,8 @@ class Board(BaseBoard):
 
         self.VERINFO_IMAGE_ID       = 'SBL_TGL'
         self.VERINFO_PROJ_MAJOR_VER = 0		#1	#MOD000: We use this as major BIOS version number (2 digits; 0-9); SMBIOS/dmidecode BIOS version
-        self.VERINFO_PROJ_MINOR_VER = 1		#3	#MOD000: We use this as minor BIOS version number (2 digits; 0-9)
-        self.VERINFO_SVN            = 1
+        self.VERINFO_PROJ_MINOR_VER = 0		#3	#MOD000: We use this as minor BIOS version number (2 digits; 0-9)
+        self.VERINFO_SVN            = 0
         self.VERINFO_BUILD_DATE     = time.strftime("%m/%d/%Y")
 
         self.BOARD_NAME           = 'tgl'
@@ -168,7 +168,7 @@ class Board(BaseBoard):
         self.REDUNDANT_SIZE       = 0x360000
 
         self.SIIPFW_SIZE = 0x1000
-        self.ENABLE_TCC  = 0
+        self.ENABLE_TCC  = 1			#CGMOD000: Necessary to be done here as 'master'. BUT: Crashes Windows 10 boot !!!
         if self.ENABLE_TCC:
             self.TCC_CCFG_SIZE   = 0x00001000
             self.TCC_CRL_SIZE    = 0x00008000

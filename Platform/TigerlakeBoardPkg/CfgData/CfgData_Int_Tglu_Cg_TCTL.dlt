@@ -89,6 +89,9 @@ GPIO_CFG_DATA.GpioPinConfig1_GPP_F14.GPIOLockConfig_GPP_F14 | 3
 GPIO_CFG_DATA.GpioPinConfig0_GPP_F15.GPIOInterruptConfig_GPP_F15 | 1
 GPIO_CFG_DATA.GpioPinConfig1_GPP_F15.GPIOLockConfig_GPP_F15 | 3
 PLAT_NAME_CFG_DATA.PlatformName          | 'TCTL'
+TCC_CFG_DATA.TccEnable                   | 0x1
+TCC_CFG_DATA.TccTuning                   | 0x1
+TCC_CFG_DATA.TccSoftSram                 | 0x1
 MEMORY_CFG_DATA.DqsMapCpu2DramMc0Ch1     | { 0x00, 0x01 }
 MEMORY_CFG_DATA.DqsMapCpu2DramMc0Ch3     | { 0x00, 0x01 }
 MEMORY_CFG_DATA.DqsMapCpu2DramMc1Ch0     | { 0x00, 0x01 }
@@ -103,11 +106,13 @@ MEMORY_CFG_DATA.DqMapCpu2DramMc1Ch2      | { 0x0f, 0x0e, 0x0d, 0x0c, 0x09, 0x0a,
 MEMORY_CFG_DATA.DqMapCpu2DramMc1Ch3      | { 0x04, 0x03, 0x05, 0x02, 0x06, 0x07, 0x00, 0x01, 0x0f, 0x0e, 0x0a, 0x0b, 0x0c, 0x09, 0x08, 0x0d }
 MEMORY_CFG_DATA.DmaControlGuarantee      | 0x1
 MEMORY_CFG_DATA.PcieClkSrcUsage          | { 0x80, 0x08, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff }
+MEMORY_CFG_DATA.GtClosEnable             | 0x1
 MEMORY_CFG_DATA.RMT                      | 0x00
 SILICON_CFG_DATA.DisplayFusaConfigEnable | 0x00
 SILICON_CFG_DATA.GraphicFusaConfigEnable | 0x00
 SILICON_CFG_DATA.OpioFusaConfigEnable    | 0x00
 SILICON_CFG_DATA.PsfFusaConfigEnable     | 0x0
+SILICON_CFG_DATA.PchTsnMultiVcEnable     | 0x1
 SILICON_CFG_DATA.Cx                      | 0x00
 SILICON_CFG_DATA.PchDmiAspmCtrl          | 0x00
 SILICON_CFG_DATA.PcieRpAspm              | { 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }
