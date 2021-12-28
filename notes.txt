@@ -223,16 +223,16 @@ Use:
 BUILD_TCTx_UEFI.bat
 
 2.
-- TCTL_SBL0000_UEFI.BIN
+- TCTL_SBL0000_UEFI_DBG.BIN
 
 Slim Bootloader release build version with UEFI payload. Mainly for installation / setup verification. Should boot any
 standard OS from USB, NVMe and SATA.
 Use:
-BUILD_TCTx_UEFI.bat
+BUILD_TCTx_UEFI_debug.bat
 
 
 3. 
-- TCTL_SBL0000_UEFI_DBG.BIN
+- TCTL_SBL0000.BIN
 
 Slim Bootloader release build version using Slim Bootloader integrated OsLoader for OS boot only.
 Still contains minimal serial console output (3F8h/IRQ4 - COM0) for boot verification.
