@@ -25,8 +25,8 @@ class Board(BaseBoard):
 
         self.VERINFO_IMAGE_ID       = 'SBL_TGL'
         self.VERINFO_PROJ_MAJOR_VER = 0		#1	#MOD000: We use this as major BIOS version number (2 digits; 0-9); SMBIOS/dmidecode BIOS version
-        self.VERINFO_PROJ_MINOR_VER = 1		#3	#MOD000: We use this as minor BIOS version number (2 digits; 0-9)
-        self.VERINFO_SVN            = 1
+        self.VERINFO_PROJ_MINOR_VER = 2		#3	#MOD000: We use this as minor BIOS version number (2 digits; 0-9)
+        self.VERINFO_SVN            = 2
         self.VERINFO_BUILD_DATE     = time.strftime("%m/%d/%Y")
 
         self.BOARD_NAME           = 'tgl'
