@@ -168,7 +168,7 @@ class Board(BaseBoard):
         self.REDUNDANT_SIZE       = 0x360000
 
         self.SIIPFW_SIZE = 0x1000
-        self.ENABLE_TCC  = 1			#CGMOD000: Necessary to be done here as 'master'. BUT: Crashes Windows 10 boot !!!
+        self.ENABLE_TCC  = 0
         if self.ENABLE_TCC:
             self.TCC_CCFG_SIZE   = 0x00001000
             self.TCC_CRL_SIZE    = 0x00008000
