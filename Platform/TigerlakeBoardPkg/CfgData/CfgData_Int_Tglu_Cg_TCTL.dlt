@@ -15,6 +15,7 @@
 
 PLATFORMID_CFG_DATA.PlatformId           | 0x0010
 
+#GEN_CFG_DATA.PayloadId                   | 'UEFI'
 
 GPIO_CFG_DATA.GpioPinConfig0_GPP_A12.GPIOOutputState_GPP_A12 | 0
 GPIO_CFG_DATA.GpioPinConfig0_GPP_A12.GPIOInterruptConfig_GPP_A12 | 96
@@ -114,7 +115,7 @@ SILICON_CFG_DATA.PchDmiAspmCtrl          | 0x00
 SILICON_CFG_DATA.PcieRpAspm              | { 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }
 SILICON_CFG_DATA.RenderStandby           | 0x0
 SILICON_CFG_DATA.ITbtPcieRootPortEn      | { 0x00, 0x00, 0x00, 0x00 }
-SILICON_CFG_DATA.PmSupport               | 0x0
+#SILICON_CFG_DATA.PmSupport               | 0x0
 SILICON_CFG_DATA.CpuPcieClockGating      | 0x0
 SILICON_CFG_DATA.CpuPcieRpAspm           | { 0x00, 0x00, 0x00, 0x00 }
 SILICON_CFG_DATA.XdciEnable              | 0x0
