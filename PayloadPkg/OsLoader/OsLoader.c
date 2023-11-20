@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 /** @file
 
   Copyright (c) 2017 - 2023, Intel Corporation. All rights reserved.<BR>
@@ -7,9 +8,47 @@
 
 #include "OsLoader.h"
 
+#include <Library/CgBcCommandLib.h>		//GMOD001
 
 UINT8    mCurrentBoot;
 VOID    *mEntryStack;
+
+//CGMOD001 v
+/*---------------------------------------------------------------------------
+ * Name         : CgbcSignalPostEnd
+ *
+ * Description  : This function informs the cBC about the BIOS / POST end.
+  *
+ * Input        : None
+ *
+ * Output       : None
+ *---------------------------------------------------------------------------
+ */
+VOID
+CgbcSignalPostEnd
+(
+	VOID
+)
+{
+    UINT8 wbuf[3] = {0};
+    UINT8 rbuf[1] = {0};
+    UINT8 sts = 0;
+    BOOLEAN retSuccess;
+    
+    
+    // Issue set system flags command to CGBC
+    wbuf[0] = CGBC_CMD_SYS_FLAGS_1;
+    wbuf[1] = 0xFF;
+    wbuf[2] = CGBC_SYS_POST_END;
+		
+	retSuccess = CongatecBoardControllerCommand( &wbuf[0], 3, &rbuf[0], 1, &sts );
+
+    if(!retSuccess)
+    {
+        DEBUG ((DEBUG_INFO, "CgbcSignalPostEnd failed\n"));
+    }
+}
+//CGMOD001 ^
 
 /**
   Callback function to add performance measure point during component loading.
@@ -1445,6 +1484,8 @@ PayloadMain (
   DEBUG ((DEBUG_INFO, "\n\n====================Os Loader====================\n\n"));
   AddMeasurePoint (0x4010);
 
+  CgbcSignalPostEnd();		//CGMOD001
+
   //
   // Get Boot Image Info
   //
@@ -1515,10 +1556,11 @@ PayloadMain (
 
     if ((DebugCodeEnabled () || (OsBootOptionList->BootToShell != 0)) && (OsBootOptionList->RestrictedBoot == 0)) {
       // Restricted boot should not fall back to shell
+	  PrintLinuxMeasurePoint();	//CCGMOD001
       RunShell (0);
-    } else {
-      break;
-    }
+//CCGMOD001    } else {
+//CCGMOD001      break;
+//CCGMOD001    }
   }
 
   CpuHalt (NULL);

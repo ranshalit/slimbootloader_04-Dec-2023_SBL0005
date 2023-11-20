@@ -132,6 +132,8 @@ CHAR8 *mBoardIdIndex[] = {
   "TigerLake U LPDDR4/4x T4 RVP",          // 0x03
   "TigerLake H DDR4 SODIMM RVP",           // 0x21 or 0xF
   "Up Xtreme i11 DDR4 SODIMM",             // 0x04
+  "conga-TC570r",						   										// MOD000 				
+  "conga-TC570",						   										// MOD000 
 };
 
 //
@@ -551,17 +553,35 @@ InitializeSmbiosInfo (
   AddSmbiosTypeString (&TempSmbiosStrTbl[Index++], SMBIOS_TYPE_BIOS_INFORMATION,
     1, "Intel Corporation");
   if (VerInfoTbl != NULL) {
-    AsciiSPrint (TempStrBuf, sizeof (TempStrBuf),
-      "SB_TGL.%03d.%03d.%03d.%03d.%03d.%05d.%c-%016lX%a\0",
-      VerInfoTbl->ImageVersion.SecureVerNum,
-      VerInfoTbl->ImageVersion.CoreMajorVersion,
-      VerInfoTbl->ImageVersion.CoreMinorVersion,
-      VerInfoTbl->ImageVersion.ProjMajorVersion,
-      VerInfoTbl->ImageVersion.ProjMinorVersion,
-      VerInfoTbl->ImageVersion.BuildNumber,
-      VerInfoTbl->ImageVersion.BldDebug ? 'D' : 'R',
-      VerInfoTbl->SourceVersion,
-      VerInfoTbl->ImageVersion.Dirty ? "-dirty" : "");
+    switch (GetPlatformId ()) {								//MOD000: Adapted SMBIOS BIOS version to match Rafael's input and CGOS Direct requirements v
+	  case BoardIdTglCgTCTO:							
+		AsciiSPrint (TempStrBuf, sizeof (TempStrBuf),
+		"TCTO_SBL.%02d.%02d\0",
+		VerInfoTbl->ImageVersion.ProjMajorVersion,
+		VerInfoTbl->ImageVersion.ProjMinorVersion);
+		break;
+		
+      case BoardIdTglCgTCTL:
+        AsciiSPrint (TempStrBuf, sizeof (TempStrBuf),
+		"TCTL_SBL.%02d.%02d\0",
+		VerInfoTbl->ImageVersion.ProjMajorVersion,
+		VerInfoTbl->ImageVersion.ProjMinorVersion);
+		break;										
+
+      default:
+		AsciiSPrint (TempStrBuf, sizeof (TempStrBuf),
+		"SB_TGL.%03d.%03d.%03d.%03d.%03d.%05d.%c-%016lX%a\0",
+		VerInfoTbl->ImageVersion.SecureVerNum,
+		VerInfoTbl->ImageVersion.CoreMajorVersion,
+		VerInfoTbl->ImageVersion.CoreMinorVersion,
+		VerInfoTbl->ImageVersion.ProjMajorVersion,
+		VerInfoTbl->ImageVersion.ProjMinorVersion,
+		VerInfoTbl->ImageVersion.BuildNumber,
+		VerInfoTbl->ImageVersion.BldDebug ? 'D' : 'R',
+		VerInfoTbl->SourceVersion,
+		VerInfoTbl->ImageVersion.Dirty ? "-dirty" : "");
+		break;
+    }    													//MOD000 ^	  
   } else {
     AsciiSPrint (TempStrBuf, sizeof (TempStrBuf), "%a\0", "Unknown");
   }
@@ -592,8 +612,10 @@ InitializeSmbiosInfo (
   //
   // SMBIOS_TYPE_BASEBOARD_INFORMATION
   //
-  AddSmbiosTypeString (&TempSmbiosStrTbl[Index++], SMBIOS_TYPE_BASEBOARD_INFORMATION,
-    1, "Intel Corporation");
+//MOD000  AddSmbiosTypeString (&TempSmbiosStrTbl[Index++], SMBIOS_TYPE_BASEBOARD_INFORMATION,
+//MOD000    1, "Intel Corporation");
+  AddSmbiosTypeString (&TempSmbiosStrTbl[Index++], SMBIOS_TYPE_BASEBOARD_INFORMATION,		//MOD000
+    1, "congatec");																			//MOD000
   switch (GetPlatformId ()) {
     case BoardIdTglUDdr4:
       BrdIdx = 1;
@@ -608,6 +630,12 @@ InitializeSmbiosInfo (
     case BoardIdTglUpxi11:
       BrdIdx = 4;
       break;
+	case BoardIdTglCgTCTO:							//MOD000 v
+	  BrdIdx = 5;
+      break;
+	case BoardIdTglCgTCTL:							      
+	  BrdIdx = 6;
+      break;										//MOD000 ^
     default:
       BrdIdx = 0;
       break;
@@ -769,6 +797,28 @@ IgdOpRegionPlatformInit (
 
   IgdPlatformInfo.TurboIMON = Gnvs->SaNvs.GfxTurboIMON;
 
+  switch (GetPlatformId ()) {
+    case BoardIdTglHDdr4SODimm:
+    case 0x0F:
+      IgdPlatformInfo.callback = (GOP_VBT_UPDATE_CALLBACK)(UINTN)&TglHDdr4GopVbtSpecificUpdate;
+      break;
+    case BoardIdTglUDdr4:
+    case BoardIdTglUpxi11:
+      IgdPlatformInfo.callback = (GOP_VBT_UPDATE_CALLBACK)(UINTN)&TglUDdr4GopVbtSpecificUpdate;
+      break;
+    case BoardIdTglULp4Type4:
+      IgdPlatformInfo.callback = (GOP_VBT_UPDATE_CALLBACK)(UINTN)&TglULpDdr4GopVbtSpecificUpdate;
+      break;
+	case BoardIdTglCgTCTO:							//MOD000 v
+	case BoardIdTglCgTCTL:		    
+      IgdPlatformInfo.callback = NULL;
+      break;	      								//MOD000 ^
+    default:
+      DEBUG((DEBUG_INFO, "Unsupported board Id %x .....\n", GetPlatformId ()));
+      IgdPlatformInfo.callback = NULL;
+      break;
+  }
+
   Status = IgdOpRegionInit (&IgdPlatformInfo);
   Gnvs->SaNvs.IgdOpRegionAddress = (UINT32)(UINTN)PcdGet32 (PcdIgdOpRegionAddress);
   if (EFI_ERROR (Status)) {
@@ -821,6 +871,9 @@ BoardInit (
       // Configure TSN GPIO table if TSN is enabled.
       if (SiCfgData->PchTsnEnable[0] || SiCfgData->PchTsnEnable[1]) {
         switch (GetPlatformId ()) {
+		  case BoardIdTglCgTCTO:							//MOD000 v
+		  case BoardIdTglCgTCTL:		    
+            break;	      									//MOD000 ^			
           case BoardIdTglHDdr4SODimm:
           case 0x0F:
             ConfigureGpio (CDATA_NO_TAG, sizeof (mTglHTsnDeviceGpioTable) / sizeof (mTglHTsnDeviceGpioTable[0]), (UINT8*)mTglHTsnDeviceGpioTable);
@@ -2973,4 +3026,3 @@ PlatformUpdateAcpiGnvs (
     PlatformNvs->Rtd3Support     = mTccRtd3Support;
   }
 }
-

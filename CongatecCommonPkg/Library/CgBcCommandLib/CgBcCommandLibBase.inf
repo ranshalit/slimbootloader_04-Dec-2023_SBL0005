@@ -1,0 +1,23 @@
+[Defines]
+  INF_VERSION       = 0x00010005
+  VERSION_STRING    = 1.0
+  MODULE_TYPE       = BASE
+  BASE_NAME         = CgBcCommandLibPei
+  FILE_GUID         = 2340c80a-0ee8-4867-bffd-edf6cbb707ed
+  LIBRARY_CLASS     = CgBcCommandLib
+
+[Sources]
+  CgBcCommandLibBase.c
+
+[Packages]
+  MdePkg/MdePkg.dec
+  CongatecCommonPkg/CongatecCommonPkg.dec
+  
+[LibraryClasses]
+  BaseMemoryLib
+  BaseLib
+  DebugLib
+
+[Ppis]
+
+[Pcd]

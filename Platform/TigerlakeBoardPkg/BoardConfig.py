@@ -24,9 +24,9 @@ class Board(BaseBoard):
         super(Board, self).__init__(*args, **kwargs)
 
         self.VERINFO_IMAGE_ID       = 'SBL_TGL'
-        self.VERINFO_PROJ_MAJOR_VER = 1
-        self.VERINFO_PROJ_MINOR_VER = 8
-        self.VERINFO_SVN            = 1
+        self.VERINFO_PROJ_MAJOR_VER = 0		#1	#MOD000: We use this as major BIOS version number (2 digits; 0-9); SMBIOS/dmidecode BIOS version
+        self.VERINFO_PROJ_MINOR_VER = 4		#3	#MOD000: We use this as minor BIOS version number (2 digits; 0-9)
+        self.VERINFO_SVN            = 4
         self.VERINFO_BUILD_DATE     = time.strftime("%m/%d/%Y")
 
         self.BOARD_NAME           = 'tgl'
@@ -60,8 +60,8 @@ class Board(BaseBoard):
 
         self.HAVE_FIT_TABLE       = 1
         self.HAVE_VBT_BIN         = 1
-        self.HAVE_VERIFIED_BOOT   = 1
-        self.HAVE_MEASURED_BOOT   = 1
+        self.HAVE_VERIFIED_BOOT   = 0
+        self.HAVE_MEASURED_BOOT   = 0
         self.HAVE_ACPI_TABLE      = 1
         self.HAVE_PSD_TABLE       = 1
         self.ENABLE_VTD           = 1
@@ -69,13 +69,13 @@ class Board(BaseBoard):
         self.ENABLE_SOURCE_DEBUG  = 0
         # If ENABLE_SOURCE_DEBUG is disabled, SKIP_STAGE1A_SOURCE_DEBUG will be ignored
         self.SKIP_STAGE1A_SOURCE_DEBUG  = 0
-        self.ENABLE_SPLASH        = 1
+        self.ENABLE_SPLASH        = 0
         self.ENABLE_FRAMEBUFFER_INIT    = 1
         # 1: To read ambient temperature at boot time 0: Disable the feature
         self.ENABLE_DTS           = 1
-        self.ENABLE_PCIE_PM       = 1
+        self.ENABLE_PCIE_PM       = 0
         self.ENABLE_FAST_BOOT     = 0
-        self.HAVE_FUSA            = 1
+        self.HAVE_FUSA            = 0
         # 0: Disable  1: Enable  2: Auto (disable for UEFI payload, enable for others)
         self.ENABLE_SMM_REBASE     = 2
 
@@ -133,7 +133,7 @@ class Board(BaseBoard):
 
         self.ENABLE_FWU           = 1
         self.ENABLE_SMBIOS        = 1
-        self.ENABLE_CSME_UPDATE   = 1
+        self.ENABLE_CSME_UPDATE   = 0
 
         # CSME update library is required to enable this option and will be available as part of CSME kit
         self.BUILD_CSME_UPDATE_DRIVER   = 0
@@ -163,6 +163,7 @@ class Board(BaseBoard):
         self.VARIABLE_SIZE        = 0x00002000
         self.SBLRSVD_SIZE         = 0x00001000
         self.FWUPDATE_SIZE        = 0x00020000 if self.ENABLE_FWU else 0
+        self.OS_LOADER_FD_SIZE    = 0x0004F000
         self.OS_LOADER_FD_NUMBLK  = self.OS_LOADER_FD_SIZE // self.FLASH_BLOCK_SIZE
 
         self.TOP_SWAP_SIZE        = 0x080000
@@ -199,7 +200,7 @@ class Board(BaseBoard):
         if self.NON_REDUNDANT_SIZE < Non_Redundant_Components_Size:
             raise Exception ('Non redundant region size 0x%x is smaller than required components size 0x%x!' % (self.NON_REDUNDANT_SIZE, Non_Redundant_Components_Size))
 
-        self.PLD_HEAP_SIZE        = 0x08000000
+        self.PLD_HEAP_SIZE        = 0x10000000	#CGMOD000: PLD_HEAP_SIZE = initrd size + kernel size + 32MB
         self.PLD_STACK_SIZE       = 0x00020000
         self.PLD_RSVD_MEM_SIZE    = 0x00500000
 
@@ -229,7 +230,7 @@ class Board(BaseBoard):
         # Cfg data dlt files for internal boards could also put into external cfg data if want to update cfg data for these platforms
         # for test purpose. Based on the platform id, relevant data is populated for each platform.
         self._CFGDATA_INT_FILE = []
-        self._CFGDATA_EXT_FILE = [self._generated_cfg_file_prefix + 'CfgData_Int_Tglu_Ddr4.dlt', self._generated_cfg_file_prefix  + 'CfgData_Int_Tglu_DdrLp4.dlt', self._generated_cfg_file_prefix  + 'CfgData_Int_Tglh_Ddr4.dlt', self._generated_cfg_file_prefix + 'CfgDataExt_Upx11.dlt']
+        self._CFGDATA_EXT_FILE = [self._generated_cfg_file_prefix + 'CfgData_Int_Tglu_Ddr4.dlt', self._generated_cfg_file_prefix  + 'CfgData_Int_Tglu_DdrLp4.dlt', self._generated_cfg_file_prefix  + 'CfgData_Int_Tglh_Ddr4.dlt', self._generated_cfg_file_prefix + 'CfgDataExt_Upx11.dlt', self._generated_cfg_file_prefix + 'CfgData_Int_Tglu_Cg_TCTL.dlt', self._generated_cfg_file_prefix + 'CfgData_Int_Tglu_Cg_TCTO.dlt']
 
         # If mulitple VBT table support is required, list them as:
         #   {VbtImageId1 : VbtFileName1, VbtImageId2 : VbtFileName2, ...}
@@ -237,7 +238,7 @@ class Board(BaseBoard):
         #   the ImageId field in the VBT container.
         # VbtFileName is the VBT file name. It needs to be located under platform
         #   VbtBin folder.
-        #self._MULTI_VBT_FILE      = {1:'Vbt.dat', 2:'Vbt2.dat'}
+        self._MULTI_VBT_FILE      = {1:'Vbt.dat', 2:'Vbt_tglH_Hdmi.dat'}
 
     def PlatformBuildHook (self, build, phase):
         if phase == 'pre-build:before':
@@ -272,6 +273,9 @@ class Board(BaseBoard):
             'PchP2sbLib|Silicon/$(PCH_PKG_NAME)/Library/PchP2sbLib/PchP2sbLib.inf',
             'PchSbiAccessLib|Silicon/CommonSocPkg/Library/PchSbiAccessLib/PchSbiAccessLib.inf',
             'PlatformHookLib|Silicon/$(SILICON_PKG_NAME)/Library/PlatformHookLib/PlatformHookLib.inf',
+			'CgBcCommandLib|CongatecCommonPkg/Library/CgBcCommandLib/CgBcCommandLibBase.inf',
+			'CgInitializationLib|CongatecCommonPkg/Library/CgInitializationLib/CgInitializationLib.inf',
+			'CgBcI2cLib|CongatecCommonPkg/Library/CgBcI2cLib/CgBcI2cLibBase.inf',
             'TccLib|Silicon/CommonSocPkg/Library/TccLib/TccLib.inf',
             'PchSpiLib|Silicon/CommonSocPkg/Library/PchSpiLib/PchSpiLib.inf',
             'SpiFlashLib|Silicon/CommonSocPkg/Library/SpiFlashLib/SpiFlashLib.inf',
@@ -454,4 +458,3 @@ class Board(BaseBoard):
         ])
 
         return img_list
-

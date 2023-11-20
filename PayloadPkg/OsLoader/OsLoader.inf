@@ -45,6 +45,7 @@
   IntelFsp2Pkg/IntelFsp2Pkg.dec
   PayloadPkg/PayloadPkg.dec
   Platform/CommonBoardPkg/CommonBoardPkg.dec
+  CongatecCommonPkg/CongatecCommonPkg.dec			#CGMOD001  
 
 [LibraryClasses]
   BaseLib
@@ -85,6 +86,7 @@
   LocalApicLib
   SynchronizationLib
   MpServiceLib
+  CgBcCommandLib			#CGMOD001  
 
 [Guids]
   gOsConfigDataGuid

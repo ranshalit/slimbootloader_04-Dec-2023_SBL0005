@@ -1,0 +1,37 @@
+
+[Defines]
+  INF_VERSION                    = 0x00010005
+  BASE_NAME                      = CgGen5UartPlatformHookLib
+  FILE_GUID                      = ce99343d-5539-4487-b635-4e4f1e9b69bf
+  MODULE_TYPE                    = PEIM
+  VERSION_STRING                 = 1.0
+  LIBRARY_CLASS                  = PlatformHookLib
+
+
+#
+# The following information is for reference only and not required by the build tools.
+#
+#  VALID_ARCHITECTURES           = IA32 X64 IPF EBC
+#
+
+[Sources]
+  CgGen5UartPlatformHookLib.c
+	
+[Packages]
+  MdePkg/MdePkg.dec
+  CongatecCommonPkg/CongatecCommonPkg.dec
+  BootloaderCommonPkg/BootloaderCommonPkg.dec
+#  Silicon/ElkhartlakePkg/ElkhartlakePkg.dec
+
+
+    
+[LibraryClasses]
+#  PchCycleDecodingLib
+  CgBcCommandLib
+  PciLib
+  DebugLib
+
+
+[Pcd]
+  gPlatformCommonLibTokenSpaceGuid.PcdSerialRegisterBase
+  gPlatformCommonLibTokenSpaceGuid.PcdSerialBaudRate

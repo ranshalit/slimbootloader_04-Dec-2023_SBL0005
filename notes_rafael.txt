@@ -1,0 +1,292 @@
+Setup & Build:
+--------------
+
+
+To get SBL source, from Command Prompt:
+	md SBL
+	cd SBL
+	git clone https://github.com/slimbootloader/slimbootloader.git
+
+To create keys in SBL\slimbootloader\Keys directory (only needs to be done once):
+	cd slimbootloader
+	python BootloaderCorePkg\Tools\GenerateKeys.py -k Keys
+	set SBL_KEY_DIR=Keys
+
+Copy existing TCTL BIOS BVTLRxxx.bin to SBL\slimbootloader
+Copy existing TCTO BIOS BVTORxxx.bin to SBL\slimbootloader
+Copy existing UEFI payload to SBL\slimbootloader\PayloadPkg\PayloadBins\UefiPld.fd
+
+(Replace BVTORxxx, BVTLRxxx with actual congatec BIOS binaries.)
+
+Create new configuration delta file for board (only needs to be done once):
+	copy Platform\TigerlakeBoardPkg\CfgData\CfgData_Int_Tglu_Ddr4.dlt Platform\TigerlakeBoardPkg\CfgData\CfgData_Int_Tglu_Cg_TCTL.dlt
+	copy Platform\TigerlakeBoardPkg\CfgData\CfgData_Int_Tglu_DdrLp4.dlt Platform\TigerlakeBoardPkg\CfgData\CfgData_Int_Tglu_Cg_TCTO.dlt
+
+Add new configuration delta file to build (only needs to be done once):
+	Modify SBL\slimbootloader\Platform\TigerlakeBoardPkg\BoardConfig.py to append new board.dlt file to self._CFGDATA_EXT_FILE
+
+
+For TCTL:
+---------
+	In SBL\slimbootloader\Platform\TigerlakeBoardPkg\Library\Stage1ABoardInitLib\Stage1ABoardInitLib.c, set the following in EarlyPlatformDataCheck:
+		SetDebugPort (0x04);			// External (cBC UART) 115200 8 data bits, no parity, 1 stop bit, no flow control
+		SetPlatformId (BoardIdTglCgTCTL);	// congatec TCTL
+		
+		For builds with UEFI payload please make sure to add 
+		GEN_CFG_DATA.PayloadId                   | 'UEFI'
+		to Platform\TigerlakeBoardPkg\CfgData\CfgData_Int_Tglu_Cg_TCTL.dlt
+		
+		For builds using only the integrated OSLoader make sure that this line is removed / commented, otherwise the OSLoader will fail
+		due to a missing payload.
+
+	Debug build with debug UEFI payload:
+		python BuildLoader.py build tgl -p "OsLoader.efi:LLDR:Lz4;UefiPld_debug.fd:UEFI:Lzma"
+		python Platform/TigerlakeBoardPkg/Script/StitchLoader.py -i BVTLRxxx.bin -s Outputs/tgl/SlimBootloader.bin -o sbl_tgl_Cg_TCTL.bin
+		
+	Release build with UEFI payload:	
+		python BuildLoader.py build tgl -p "OsLoader.efi:LLDR:Lz4;UefiPld.fd:UEFI:Lzma" -r
+		python Platform/TigerlakeBoardPkg/Script/StitchLoader.py -i BVTLRxxx.bin -s Outputs/tgl/SlimBootloader.bin -o sbl_tgl_Cg_TCTL.bin
+
+	Release build with UEFI payload without UEFI shell:	
+		python BuildLoader.py build tgl -p "OsLoader.efi:LLDR:Lz4;UefiPld_no_shell.fd:UEFI:Lzma" -r
+		python Platform/TigerlakeBoardPkg/Script/StitchLoader.py -i BVTLRxxx.bin -s Outputs/tgl/SlimBootloader.bin -o sbl_tgl_Cg_TCTL.bin
+
+	Release build with integrated OsLoader only :	
+		python BuildLoader.py build tgl -r
+		python Platform/TigerlakeBoardPkg/Script/StitchLoader.py -i BVTLRxxx.bin -s Outputs/tgl/SlimBootloader.bin -o sbl_tgl_Cg_TCTL.bin
+
+	To modify configuration:
+		python BootloaderCorePkg/Tools/ConfigEditor.py
+		File->Open Config YAML file->\SBL\slimbootloader\Platform\TigerlakeBoardPkg\CfgData\CfgDataDef.yaml
+		File->Load Config Changes from Delta file->\SBL\slimbootloader\Platform\TigerlakeBoardPkg\CfgData\CfgData_Int_Tglu_Cg_TCTL.dlt
+	To save configuration:
+		File->Save Config Changes to Delta file->\SBL\slimbootloader\Platform\TigerlakeBoardPkg\CfgData\CfgData_Int_Tglu_Cg_TCTL.dlt
+		Rebuild (see above).
+
+
+
+For TCTO:
+---------
+
+	In SBL\slimbootloader\Platform\TigerlakeBoardPkg\Library\Stage1ABoardInitLib\Stage1ABoardInitLib.c, set the following in EarlyPlatformDataCheck:
+		SetDebugPort (0x04);			// External (cBC UART) 115200 8 data bits, no parity, 1 stop bit, no flow control
+		SetPlatformId (BoardIdTglCgTCTO);	// congatec TCTO
+		
+		For builds with UEFI payload please make sure to add 
+		GEN_CFG_DATA.PayloadId                   | 'UEFI'
+		to Platform\TigerlakeBoardPkg\CfgData\CfgData_Int_Tglu_Cg_TCTO.dlt
+		
+		For builds using only the integrated OSLoader make sure that this line is removed / commented, otherwise the OSLoader will fail
+		due to a missing payload.
+
+	Debug build with debug UEFI payload:
+		python BuildLoader.py build tgl -p "OsLoader.efi:LLDR:Lz4;UefiPld_debug.fd:UEFI:Lzma"
+		python Platform/TigerlakeBoardPkg/Script/StitchLoader.py -i BVTORxxx.bin -s Outputs/tgl/SlimBootloader.bin -o sbl_tgl_Cg_TCTO.bin
+		
+	Release build with UEFI payload:	
+		python BuildLoader.py build tgl -p "OsLoader.efi:LLDR:Lz4;UefiPld.fd:UEFI:Lzma" -r
+		python Platform/TigerlakeBoardPkg/Script/StitchLoader.py -i BVTORxxx.bin -s Outputs/tgl/SlimBootloader.bin -o sbl_tgl_Cg_TCTO.bin
+
+	Release build with UEFI payload without UEFI shell:	
+		python BuildLoader.py build tgl -p "OsLoader.efi:LLDR:Lz4;UefiPld_no_shell.fd:UEFI:Lzma" -r
+		python Platform/TigerlakeBoardPkg/Script/StitchLoader.py -i BVTORxxx.bin -s Outputs/tgl/SlimBootloader.bin -o sbl_tgl_Cg_TCTO.bin
+
+	Release build with integrated OsLoader only :	
+		python BuildLoader.py build tgl -r
+		python Platform/TigerlakeBoardPkg/Script/StitchLoader.py -i BVTORxxx.bin -s Outputs/tgl/SlimBootloader.bin -o sbl_tgl_Cg_TCTO.bin
+
+	To modify configuration:
+		python BootloaderCorePkg/Tools/ConfigEditor.py
+		File->Open Config YAML file->\SBL\slimbootloader\Platform\TigerlakeBoardPkg\CfgData\CfgDataDef.yaml
+		File->Load Config Changes from Delta file->\SBL\slimbootloader\Platform\TigerlakeBoardPkg\CfgData\CfgData_Int_Tglu_Cg_TCTO.dlt
+	To save configuration:
+		File->Save Config Changes to Delta file->\SBL\slimbootloader\Platform\TigerlakeBoardPkg\CfgData\CfgData_Int_Tglu_Cg_TCTO.dlt
+		Rebuild (see above).
+
+To clean:
+	python BuildLoader.py clean
+	
+
+####################################################################################################
+
+edk2 payload build:
+-------------------
+	edksetup.bat
+	
+	debug build:
+	build -a IA32 -a X64 -p UefiPayloadPkg\UefiPayloadPkg.dsc -b DEBUG -t VS2017 -D BOOTLOADER=SBL
+	
+	release build:
+	build -a IA32 -a X64 -p UefiPayloadPkg\UefiPayloadPkg.dsc -b RELEASE -t VS2017 -D BOOTLOADER=SBL
+	
+	VS2017 refers to the congatec applied / preferred toolkit Visual Studio 2017
+
+
+####################################################################################################
+
+Boot configurations:
+---------------------
+
+Linux 'legacy' boot example:
+----------------------------
+(/media/mmcblk0p1 is a FAT32 partition !)
+
+sudo cp /media/mmcblk0p2/boot/vmlinuz-4.10.0-9-upboard /media/mmcblk0p1/vmlinuz
+sudo cp /media/mmcblk0p2/boot/initrd.img-4.10.0-9-upboard /media/mmcblk0p1/initrd
+
+Create config.cfg file containing the following kernel command line and save it /media/mmcblk0p1 directory
+
+BOOT_IMAGE=/boot/vmlinuz-4.10.0-9-upboard root=/dev/mmcblk0p2 earlycon=uart8250,mmio32,0x82531000,115200n8
+
+
+OS Container Image Creation:
+----------------------------	
+To generate container image for Tiger Lake platform:
+	python ./BootloaderCorePkg/Tools/GenCapsuleFirmware.py -p BIOS Outputs/tgl/SlimBootloader.bin -k keys/FirmwareUpdateTestKey_Priv_RSA2048.pem -o FwuImage.bin
+
+Consider:
+PLD_HEAP_SIZE = initrd size + kernel size + 32MB
+(self.PLD_HEAP_SIZE in BoardConfig.py)
+
+Please check:
+https://slimbootloader.github.io/how-tos/boot-ubuntu.html?highlight=config%20cfg
+
+https://slimbootloader.github.io/how-tos/create-container-boot-image.html
+
+
+Recommended boot option when using Slim Bootloader integrated OsLoader is the boot of a signed OS container comprising Linux kernel,
+initial RAM disk and start parameters.
+
+Current boot options / configurations and boot checks in SBL OsLoader configuration:
+
+Idx|ImgType|DevType|DevNum|Flags|HwPart|FsType|SwPart|File/Lbaoffset
+  0|      0|  SATA |    0 |   0 |   FF | EXT2 |    1 | /boot/sbl_os
+  1|      0|  NVME |    0 |   0 |    0 | EXT2 |    1 | /boot/sbl_os
+  2|      0|   USB |    0 |   0 |    0 | EXT2 |    1 | /boot/sbl_os
+ 
+I.e.: 
+Try to boot Linux Boot container from any connected SATA drive. 
+A container file called 'sbl_os'is searched for in directory 'boot' in the second (SwPart 1 = second partiton) 
+partition on the medium. Partition must be of type EXT2/ETX4. 
+This can be canged to any other partition  number and type, as well as to any other container name, 
+but we decided to follow the SBL defaults for a start.
+If no container 'sbl_os' is found on SATA, NVMe devices are checked and as last option USB drives.
+
+
+By default the SBL OsLoader also checks following files in case the mentioned container is not found in the 
+specified partition (see legacy boot):
+
+- 'boot/grub/grub.cfg'
+   or
+  'EFI/BOOT/grub.cfg'
+  If found, standard grub based Linux boot is executed. Works e.g. with ubuntu 21.04 standard installation
+
+- config.cfg (specify 
+- vmlinuz, initrd
+  
+
+These legacy boot options are deprecated by SBL creators and actually only work in the current setup,
+because we deactivated security features via PcdVerifiedBootEnabled.
+If verified boot is enabled, a correctly signed container is required.
+
+
+####################################################################################################
+
+Usage & tech notes:
+-------------------
+
+The module UARTs, provided by the congatec board controller are enabled by default and are using 
+the legacy resources 3F8h/IRQ4 and 2F8h/IRQ3.
+These are the same resources the congatec evaluation carrier Super I/O UARTs are using by default.
+Thus it is necessary to deactivate the carrier Super I/O to avoid conflicts. 
+The module UARTs are connected to the carrier's feature connector and offer a TTL level connection only.
+The carrier's Super I/O UARTs are conencted to the two 10 pin pin header connections of the evaluation 
+carrier and offer a RS232 level connection. 
+In case the carrier Super I/O UARTs should be used, please deactivate the module's UARTs provided
+by the on module congatec board controller. Simply comment the line "Status = ConfigureCgbcUarts();"
+in CgInitializationLib.c.
+
+In order to reduce the 'pre-BIOS/SBL' startup delay, a special congatec Board Controller firmware
+version GEN5P908 should be used and programmed while still running the congatec standard BIOS.
+
+Current implemtations are rather full featured and setting up all HW interfaces (except for lengthy Audio codec
+verbtable init).
+There is most likely room for further optimization if needed.
+
+Only DisplayPort graphics output is supported right now. No HDMI, no eDP, no LVDS, no VGA.
+
+
+Pre-built binaries:
+-------------------
+
+1.
+- TCTL_SBL0001_UEFI.BIN
+- TCTO_SBL0001_UEFI.BIN
+
+Slim Bootloader release build version with UEFI payload. Mainly for installation / setup verification. Should boot any
+standard OS from USB, NVMe and SATA.
+Use:
+BUILD_TCTx_UEFI.bat
+
+
+2. 
+- TCTL_SBL0001.BIN
+- TCTO_SBL0001.BIN
+
+Slim Bootloader release build version using Slim Bootloader integrated OsLoader for OS boot only.
+Still contains minimal serial console output (3F8h/IRQ4 - COM0) for boot verification.
+Output may be removed for further boot time optimization.
+Use:
+BUILD_TCTx.bat
+
+3. 
+- TCTL_SBL0001_DBG.BIN
+- TCTO_SBL0001_DBG.BIN
+
+Slim Bootloader debug build version using Slim Bootloader integrated OsLoader for OS boot only.
+Provides more serial console output (3F8h/IRQ4 - COM0) and access to the SBL shell via serial port. 
+Especially the output of the boot options and the boot process are helpful for setting up the
+OS system and adapt it for Slim Bootloader.
+Use:
+BUILD_TCTx_debug.bat
+
+
+Source Package:
+---------------
+The provided source package includes all sources of the Slim Bootloader open source package obtained from  
+https://github.com/slimbootloader/slimbootloader.git
+including the complete git repository clone. 
+Last remote master status merged was commit 449309ff75805cc09d0a746e7a809c276671948c.
+ 
+The git repository further includes a basic congatec branch (not yet generalized and released) 
+and a special rafael branch which is meant to be used for this project.
+ 
+All congatec builds were done under Windows 10. Build environment setup for Windows as described under 
+https://slimbootloader.github.io/getting-started/index.html.
+
+Tools used:
+Win64OpenSSL-1_1_1L.msi
+nasm-2.12.02-installer-x64.exe
+iasl-win-20160422.zip
+Git-2.25.0-64-bit.exe
+Visual Studio 2017 Cummunity (vs_community__1660432184.1542734548.exe)
+
+Official congatec BIOSes for TCTO and TCTL projects were added to the project. They are used 
+to extract the required additional Intel firmware binaries and configurations.
+This is necessary as the respective binary components, configuration and build tools are
+not free to be distributed.
+(BVTLR411_rafael.bin, BVTOR411_rafael.bin)
+
+Binaries with _rafael extension in their names are meant to be used for / by customer Rafael.
+They are derived from respective congatec versions with special fitc configurations for Rafael.
+Changes: 
+	1. Deactivate HyperThreading in the CPU soft straps section as Rafael wants HyperThreading to be disabled and later
+	   deactivation of HyperThreading causes an additional FSP induced reset. Deactivation via CPU soft straps avoids this reset.
+
+
+
+ 
+
+
+
+	

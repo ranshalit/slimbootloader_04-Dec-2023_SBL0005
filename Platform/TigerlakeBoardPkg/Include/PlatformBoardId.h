@@ -29,6 +29,15 @@ Defines Platform BoardIds
 // TigerLake Board Id 0x0B
 #define BomIdTglUDdr4Main                 0x00
 
+// Congatec Board IDs (must be < 0x20)				//MOD000
+#define	BoardIdTglCgTCTL					0x10
+#define BoardIdTglCgTCTO					0x11
+
+#define BoardIdTglCgGATL					0x14
+
+#define BoardIdTglCgTSTL					0x18
+
+#define BoardIdTglCgGBTL					0x1C
 
 #define BoardIdTglHDdr4SODimm             0x21
 #define BoardIdTglULp4Gcs                 0x15

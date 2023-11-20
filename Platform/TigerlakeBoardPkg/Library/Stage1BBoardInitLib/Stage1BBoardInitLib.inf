@@ -36,6 +36,7 @@
   Silicon/CommonSocPkg/CommonSocPkg.dec
   Platform/CommonBoardPkg/CommonBoardPkg.dec
   Platform/TigerlakeBoardPkg/TigerlakeBoardPkg.dec
+  CongatecCommonPkg/CongatecCommonPkg.dec
 
 [LibraryClasses]
   BaseLib
@@ -49,6 +50,7 @@
   BoardSupportLib
   WatchDogTimerLib
   TccLib
+  CgInitializationLib
 
 [Guids]
 

@@ -35,12 +35,14 @@
   Silicon/TigerlakePkg/TigerlakePkg.dec
   Silicon/TigerlakePchPkg/TigerlakePchPkg.dec
   Platform/TigerlakeBoardPkg/TigerlakeBoardPkg.dec
+  CongatecCommonPkg/CongatecCommonPkg.dec
 
 [LibraryClasses]
   BaseLib
   PlatformHookLib
   SerialPortLib
   GpioLib
+  CgInitializationLib
 
 [Guids]
 
