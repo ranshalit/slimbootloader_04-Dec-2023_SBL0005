@@ -9,9 +9,58 @@
 
 #include <Library/CgBcCommandLib.h>		//GMOD001
 
-
 UINT8    mCurrentBoot;
 VOID    *mEntryStack;
+
+//CGMODxxx_GPIO v 
+
+/*---------------------------------------------------------------------------
+ * Name         : CgbcGetGpioSetting
+ *
+ * Description  : Read the current COMExpress GPIO settings.
+ *                By default configured to 4 GPIs and 4 GPOs.
+ *
+ * Input        : UINT8* GpioValue 
+ *				 			[3:0] : GPI[3:0]
+ *                          [7:4] : GPO[3:0]
+ *
+ * Output       : TRUE 	= successfully read COMExpress GPIOs
+ *                FALSE	= failed to read COMExpress
+ *---------------------------------------------------------------------------
+ */
+BOOLEAN
+CgbcGetGpioSetting
+(
+	UINT8* GpioValue
+)
+{
+    UINT8   		      wbuf[3];                                                            
+	UINT8  			      rbuf[2];
+	UINT8   		      sts;
+	BOOLEAN 		      retSuccess; 
+	
+	
+	if(!GpioValue)
+	{
+		return FALSE;
+	}	
+	
+	    
+	wbuf[0] = CGBC_CMD_GPIO_DAT_RD;
+	wbuf[1] = 0;				//cBC GPIO port
+	wbuf[2] = 0x00;
+	    
+	retSuccess = CongatecBoardControllerCommand( &wbuf[0], 3, &rbuf[0], 1, &sts );
+	if(!retSuccess)
+	{
+		return FALSE;
+	}
+	    
+	*GpioValue = rbuf[0];
+	
+	return TRUE;  
+}
+//CGMODxxx_GPIO ^
 
 //CGMOD001 v
 /*---------------------------------------------------------------------------
@@ -1319,6 +1368,7 @@ PayloadMain (
   UINTN                  ShellTimeout;
   UINT8                  CurrIdx;
   UINT8                  BootIdx;
+  UINT8					 COMeGpioValue = 0x00;							//CGMODxxx_GPIO
 
   mEntryStack = Param;
 
@@ -1326,6 +1376,9 @@ PayloadMain (
   AddMeasurePoint (0x4010);
 
   CgbcSignalPostEnd();		//CGMOD001
+  
+  CgbcGetGpioSetting(&COMeGpioValue);										//CGMODxxx_GPIO
+  DEBUG (( DEBUG_INIT, "CgbcGetGpioSetting: 0x%02X \n", COMeGpioValue )); 	//CGMODxxx_GPIO          
 
   //
   // Get Boot Image Info
@@ -1364,7 +1417,18 @@ PayloadMain (
 
     // Load and run Image in order from OsImageList
     BootIdx = 0;
-    CurrIdx = GetCurrentBootOption (OsBootOptionList, 0);
+	CurrIdx = GetCurrentBootOption (OsBootOptionList, 0);
+
+//CGMODxxx_GPIO_DEMO_BOOTSEL v
+	// This is only a crude demo to switch the boot index depending on some GPIO setting.
+	// In my config I usually boot Fedora Linux from the SATA drive which is first in the boot list (index 0).
+	// If GPI3 = low , COMeGpioValue == 0x07 instead of 0x0F, I set CurrIdx = 2 which is my Yocto on a USB drive.
+	// I guess there are way more sophisticated ways to control this. Really only meant as a hint.
+	if (COMeGpioValue == 0x07)
+	{
+		CurrIdx = 2;
+	}
+//CGMODxxx_GPIO_DEMO_BOOTSEL 
     while  (BootIdx < OsBootOptionList->OsBootOptionCount) {
       mCurrentBoot = CurrIdx;
       DEBUG ((DEBUG_INFO, "\n======== Try Booting with Boot Option %d ========\n", CurrIdx));
@@ -1380,7 +1444,9 @@ PayloadMain (
           ((PcdGet32 (PcdConsoleInDeviceMask) & ConsoleInUsbKeyboard) != 0))) {
         MediaInitialize (0, DevDeinit);
       }
-
+//CGMODxxx_GPIO_DEMO_BOOTSEL:  Brute force to only test the boot option defined by CurrIdx	  
+	  break;	//CGMODxxx_GPIO_DEMO_BOOTSEL
+/*CGMODxxx_GPIO_DEMO_BOOTSEL 
       if (OsBootOptionList->RestrictedBoot != 0) {
         // Restricted boot should not try other boot option
         break;
@@ -1392,7 +1458,9 @@ PayloadMain (
         }
         BootIdx++;
       }
+CGMODxxx_GPIO_DEMO_BOOTSEL*/	  
     }
+	
 
 //CONNYWERNER    if (DebugCodeEnabled () && (OsBootOptionList->RestrictedBoot == 0)) {
       // Restricted boot should not fall back to shell
