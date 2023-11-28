@@ -207,7 +207,7 @@ by the on module congatec board controller. Simply comment the line "Status = Co
 in CgInitializationLib.c.
 
 In order to reduce the 'pre-BIOS/SBL' startup delay, a special congatec Board Controller firmware
-version GEN5P908 should be used and programmed while still running the congatec standard BIOS.
+version GEN5P916 should be used and programmed while still running the congatec standard BIOS.
 
 Current implemtations are rather full featured and setting up all HW interfaces (except for lengthy Audio codec
 verbtable init).
@@ -220,8 +220,8 @@ Pre-built binaries:
 -------------------
 
 1.
-- TCTL_SBL0001_UEFI.BIN
-- TCTO_SBL0001_UEFI.BIN
+- TCTL_SBLxxxx_UEFI.BIN
+- TCTO_SBLxxxx_UEFI.BIN
 
 Slim Bootloader release build version with UEFI payload. Mainly for installation / setup verification. Should boot any
 standard OS from USB, NVMe and SATA.
@@ -230,8 +230,8 @@ BUILD_TCTx_UEFI.bat
 
 
 2. 
-- TCTL_SBL0001.BIN
-- TCTO_SBL0001.BIN
+- TCTL_SBLxxxx.BIN
+- TCTO_SBLxxxx.BIN
 
 Slim Bootloader release build version using Slim Bootloader integrated OsLoader for OS boot only.
 Still contains minimal serial console output (3F8h/IRQ4 - COM0) for boot verification.
@@ -240,8 +240,8 @@ Use:
 BUILD_TCTx.bat
 
 3. 
-- TCTL_SBL0001_DBG.BIN
-- TCTO_SBL0001_DBG.BIN
+- TCTL_SBLxxxx_DBG.BIN
+- TCTO_SBLxxxx_DBG.BIN
 
 Slim Bootloader debug build version using Slim Bootloader integrated OsLoader for OS boot only.
 Provides more serial console output (3F8h/IRQ4 - COM0) and access to the SBL shell via serial port. 
@@ -256,7 +256,8 @@ Source Package:
 The provided source package includes all sources of the Slim Bootloader open source package obtained from  
 https://github.com/slimbootloader/slimbootloader.git
 including the complete git repository clone. 
-Last remote master status merged was commit 449309ff75805cc09d0a746e7a809c276671948c.
+Last remote master status merged was commit 6570aa90377be340af5dd09183c0727bbec19207
+(equivlent to Intel MR8)
  
 The git repository further includes a basic congatec branch (not yet generalized and released) 
 and a special rafael branch which is meant to be used for this project.
@@ -282,6 +283,8 @@ They are derived from respective congatec versions with special fitc configurati
 Changes: 
 	1. Deactivate HyperThreading in the CPU soft straps section as Rafael wants HyperThreading to be disabled and later
 	   deactivation of HyperThreading causes an additional FSP induced reset. Deactivation via CPU soft straps avoids this reset.
+	2. Configure PCH PCIe links 0-3 as x4
+	3. Set SPI access speed to 50MHz
 
 
 

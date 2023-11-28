@@ -1,10 +1,11 @@
-#/** @file
+## @file
 #
 #  Platform Configuration Delta File.
 #
 #  Copyright (c) 2022, Intel Corporation. All rights reserved.<BR>
 #  SPDX-License-Identifier: BSD-2-Clause-Patent
 #
+##
 #
 #**/
 
@@ -14,9 +15,9 @@
 #
 
 PLATFORMID_CFG_DATA.PlatformId           | 0x0010
+PLAT_NAME_CFG_DATA.PlatformName          | 'TCTL'
 
 #GEN_CFG_DATA.PayloadId                   | 'UEFI'
-
 GPIO_CFG_DATA.GpioPinConfig0_GPP_A12.GPIOOutputState_GPP_A12 | 0
 GPIO_CFG_DATA.GpioPinConfig0_GPP_A12.GPIOInterruptConfig_GPP_A12 | 96
 GPIO_CFG_DATA.GpioPinConfig1_GPP_A12.GPIOElectricalCfg_GPP_A12 | 5
@@ -88,7 +89,6 @@ GPIO_CFG_DATA.GpioPinConfig0_GPP_F14.GPIOInterruptConfig_GPP_F14 | 1
 GPIO_CFG_DATA.GpioPinConfig1_GPP_F14.GPIOLockConfig_GPP_F14 | 3
 GPIO_CFG_DATA.GpioPinConfig0_GPP_F15.GPIOInterruptConfig_GPP_F15 | 1
 GPIO_CFG_DATA.GpioPinConfig1_GPP_F15.GPIOLockConfig_GPP_F15 | 3
-PLAT_NAME_CFG_DATA.PlatformName          | 'TCTL'
 MEMORY_CFG_DATA.DqsMapCpu2DramMc0Ch1     | { 0x00, 0x01 }
 MEMORY_CFG_DATA.DqsMapCpu2DramMc0Ch3     | { 0x00, 0x01 }
 MEMORY_CFG_DATA.DqsMapCpu2DramMc1Ch0     | { 0x00, 0x01 }
@@ -130,8 +130,8 @@ SILICON_CFG_DATA.PortUsb20Enable.Usb2Port13 | 0
 SILICON_CFG_DATA.PortUsb20Enable.Usb2Port14 | 0
 SILICON_CFG_DATA.PortUsb20Enable.Usb2Port15 | 0
 GRAPHICS_CFG_DATA.PrimaryDisplay         | 0x0
-PLATFORM_CFG_DATA.PayloadSelGpio.PinGroup | 1
-PLATFORM_CFG_DATA.PayloadSelGpio.PinNumber | 15
+#PLATFORM_CFG_DATA.PayloadSelGpio.PinGroup | 1
+#PLATFORM_CFG_DATA.PayloadSelGpio.PinNumber | 15
 FEATURES_CFG_DATA.Features.MeasuredBoot  | 0
 FEATURES_CFG_DATA.Features.FusaEnable    | 0
 BOOT_OPTION_CFG_DATA_0.BootFlags_0       | 0

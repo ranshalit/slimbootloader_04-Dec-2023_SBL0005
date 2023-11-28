@@ -796,29 +796,6 @@ IgdOpRegionPlatformInit (
   Gnvs = (GLOBAL_NVS_AREA *)(UINTN)PcdGet32 (PcdAcpiGnvsAddress);
 
   IgdPlatformInfo.TurboIMON = Gnvs->SaNvs.GfxTurboIMON;
-
-  switch (GetPlatformId ()) {
-    case BoardIdTglHDdr4SODimm:
-    case 0x0F:
-      IgdPlatformInfo.callback = (GOP_VBT_UPDATE_CALLBACK)(UINTN)&TglHDdr4GopVbtSpecificUpdate;
-      break;
-    case BoardIdTglUDdr4:
-    case BoardIdTglUpxi11:
-      IgdPlatformInfo.callback = (GOP_VBT_UPDATE_CALLBACK)(UINTN)&TglUDdr4GopVbtSpecificUpdate;
-      break;
-    case BoardIdTglULp4Type4:
-      IgdPlatformInfo.callback = (GOP_VBT_UPDATE_CALLBACK)(UINTN)&TglULpDdr4GopVbtSpecificUpdate;
-      break;
-	case BoardIdTglCgTCTO:							//MOD000 v
-	case BoardIdTglCgTCTL:		    
-      IgdPlatformInfo.callback = NULL;
-      break;	      								//MOD000 ^
-    default:
-      DEBUG((DEBUG_INFO, "Unsupported board Id %x .....\n", GetPlatformId ()));
-      IgdPlatformInfo.callback = NULL;
-      break;
-  }
-
   Status = IgdOpRegionInit (&IgdPlatformInfo);
   Gnvs->SaNvs.IgdOpRegionAddress = (UINT32)(UINTN)PcdGet32 (PcdIgdOpRegionAddress);
   if (EFI_ERROR (Status)) {

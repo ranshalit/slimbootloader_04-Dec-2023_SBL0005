@@ -14,8 +14,11 @@
   VERSION_STRING       = 1.0
 
 [Sources]
-  m_80_806c1_000000a6.mcb
-  m_c2_806d1_00000042.mcb
+  m_80_806c1_000000ae.mcb
+  m_c2_806d1_00000048.mcb
+  
+#  m_80_806c1_000000a6.mcb
+#  m_c2_806d1_00000042.mcb
 
 [UserExtensions.SBL."CloneRepo"]
   REPO   = https://github.com/slimbootloader/firmwareblob.git

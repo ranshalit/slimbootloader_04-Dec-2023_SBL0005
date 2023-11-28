@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 /** @file
 
   Copyright (c) 2017 - 2023, Intel Corporation. All rights reserved.<BR>
@@ -1554,7 +1553,7 @@ PayloadMain (
       }
     }
 
-    if ((DebugCodeEnabled () || (OsBootOptionList->BootToShell != 0)) && (OsBootOptionList->RestrictedBoot == 0)) {
+//CCGMOD001    if ((DebugCodeEnabled () || (OsBootOptionList->BootToShell != 0)) && (OsBootOptionList->RestrictedBoot == 0)) {
       // Restricted boot should not fall back to shell
 	  PrintLinuxMeasurePoint();	//CCGMOD001
       RunShell (0);

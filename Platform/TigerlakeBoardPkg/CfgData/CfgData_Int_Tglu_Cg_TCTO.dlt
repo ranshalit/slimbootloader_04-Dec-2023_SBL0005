@@ -1,19 +1,19 @@
-#/** @file
+## @file
 #
 #  Platform Configuration Delta File.
 #
 #  Copyright (c) 2022, Intel Corporation. All rights reserved.<BR>
 #  SPDX-License-Identifier: BSD-2-Clause-Patent
 #
+##
 #
-#**/
-
 
 #
 # Delta configuration values for platform ID 0x0011
 #
 
 PLATFORMID_CFG_DATA.PlatformId           | 0x0011
+PLAT_NAME_CFG_DATA.PlatformName          | 'TCTO'
 
 #GEN_CFG_DATA.PayloadId                   | 'UEFI'
 
@@ -88,16 +88,15 @@ GPIO_CFG_DATA.GpioPinConfig0_GPP_F14.GPIOInterruptConfig_GPP_F14 | 1
 GPIO_CFG_DATA.GpioPinConfig1_GPP_F14.GPIOLockConfig_GPP_F14 | 3
 GPIO_CFG_DATA.GpioPinConfig0_GPP_F15.GPIOInterruptConfig_GPP_F15 | 1
 GPIO_CFG_DATA.GpioPinConfig1_GPP_F15.GPIOLockConfig_GPP_F15 | 3
-PLAT_NAME_CFG_DATA.PlatformName          | 'TCTO'
-MEMORY_CFG_DATA.SpdAddressTable          | { 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }
-MEMORY_CFG_DATA.SpdDataSel000            | 0x1
-MEMORY_CFG_DATA.SpdDataSel010            | 0x1
-MEMORY_CFG_DATA.SpdDataSel020            | 0x1
-MEMORY_CFG_DATA.SpdDataSel030            | 0x1
-MEMORY_CFG_DATA.SpdDataSel100            | 0x1
-MEMORY_CFG_DATA.SpdDataSel110            | 0x1
-MEMORY_CFG_DATA.SpdDataSel120            | 0x1
-MEMORY_CFG_DATA.SpdDataSel130            | 0x1
+MEMORY_CFG_DATA.SpdAddressTable                             | {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}
+MEMORY_CFG_DATA.SpdDataSel000                               | 1
+MEMORY_CFG_DATA.SpdDataSel010                               | 1
+MEMORY_CFG_DATA.SpdDataSel020                               | 1
+MEMORY_CFG_DATA.SpdDataSel030                               | 1
+MEMORY_CFG_DATA.SpdDataSel100                               | 1
+MEMORY_CFG_DATA.SpdDataSel110                               | 1
+MEMORY_CFG_DATA.SpdDataSel120                               | 1
+MEMORY_CFG_DATA.SpdDataSel130                               | 1
 MEMORY_CFG_DATA.DqsMapCpu2DramMc0Ch1     | { 0x00, 0x01 }
 MEMORY_CFG_DATA.DqsMapCpu2DramMc0Ch3     | { 0x00, 0x01 }
 MEMORY_CFG_DATA.DqsMapCpu2DramMc1Ch0     | { 0x00, 0x01 }
@@ -140,8 +139,8 @@ SILICON_CFG_DATA.PortUsb20Enable.Usb2Port13 | 0
 SILICON_CFG_DATA.PortUsb20Enable.Usb2Port14 | 0
 SILICON_CFG_DATA.PortUsb20Enable.Usb2Port15 | 0
 GRAPHICS_CFG_DATA.PrimaryDisplay         | 0x0
-PLATFORM_CFG_DATA.PayloadSelGpio.PinGroup | 1
-PLATFORM_CFG_DATA.PayloadSelGpio.PinNumber | 15
+#PLATFORM_CFG_DATA.PayloadSelGpio.PinGroup | 1
+#PLATFORM_CFG_DATA.PayloadSelGpio.PinNumber | 15
 FEATURES_CFG_DATA.Features.MeasuredBoot  | 0
 FEATURES_CFG_DATA.Features.FusaEnable    | 0
 BOOT_OPTION_CFG_DATA_0.BootFlags_0       | 0

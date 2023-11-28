@@ -461,7 +461,7 @@ UpdateFspConfig (
     break;
   case BoardIdTglCgTCTO:		//CGMOD000 v
   case BoardIdTglCgTCTL:  
-	CopyMem(SaDisplayConfigTable, (VOID *)(UINTN)mTctoRowDisplayDdiConfig, sizeof(mTctoRowDisplayDdiConfig));	//CONNYWERNER		 
+	CopyMem(SaDisplayConfigTable, (VOID *)(UINTN)mTctoRowDisplayDdiConfig, sizeof(mTctoRowDisplayDdiConfig));		 
     break;  					//CGMOD000 ^
   default:	
     DEBUG((DEBUG_INFO, "Unsupported board Id %x .....\n", BoardId));
