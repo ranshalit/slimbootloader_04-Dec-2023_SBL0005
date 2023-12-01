@@ -278,13 +278,22 @@ This is necessary as the respective binary components, configuration and build t
 not free to be distributed.
 (BVTLR411_rafael.bin, BVTOR411_rafael.bin)
 
+
 Binaries with _rafael extension in their names are meant to be used for / by customer Rafael.
 They are derived from respective congatec versions with special fitc configurations for Rafael.
 Changes: 
-	1. Deactivate HyperThreading in the CPU soft straps section as Rafael wants HyperThreading to be disabled and later
-	   deactivation of HyperThreading causes an additional FSP induced reset. Deactivation via CPU soft straps avoids this reset.
-	2. Configure PCH PCIe links 0-3 as x4
-	3. Set SPI access speed to 50MHz
+1. Deactivate HyperThreading in the CPU soft straps section as Rafael wants HyperThreading to be disabled and later
+   deactivation of HyperThreading causes an additional FSP induced reset. Deactivation via CPU soft straps avoids this reset.
+   Fitc setting:
+		HyperThreadingDisable value="Yes"
+2. Configure PCH PCIe lanes 0-3 as 1x4 link
+   Fitc setting:
+		PCIeContoller2Config value="1x4"
+3. Set SPI access speed to 50MHz
+   Fitc setting:
+		FastReadClockFreq value="50MHz"
+		ReadIdAndReadStatClkFreq value="50MHz"
+		WriteEraseClockFreq value="50MHz"
 
 
 

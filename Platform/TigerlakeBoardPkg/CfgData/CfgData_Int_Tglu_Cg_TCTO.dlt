@@ -15,7 +15,7 @@
 PLATFORMID_CFG_DATA.PlatformId           | 0x0011
 PLAT_NAME_CFG_DATA.PlatformName          | 'TCTO'
 
-#GEN_CFG_DATA.PayloadId                   | 'UEFI'
+GEN_CFG_DATA.PayloadId                   | 'UEFI'
 
 GPIO_CFG_DATA.GpioPinConfig0_GPP_A12.GPIOOutputState_GPP_A12 | 0
 GPIO_CFG_DATA.GpioPinConfig0_GPP_A12.GPIOInterruptConfig_GPP_A12 | 96

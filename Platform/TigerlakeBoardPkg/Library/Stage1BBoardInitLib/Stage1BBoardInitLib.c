@@ -950,7 +950,7 @@ DEBUG_CODE_END();
     PlatformNameInit ();
     SetBootMode (IsFirmwareUpdate() ? BOOT_ON_FLASH_UPDATE : GetPlatformPowerState());
     PlatformFeaturesInit ();
-    InitEcCpuFanControl ();
+//CGMOD001: Not used with congatec boards and causes 300ms boot delay    InitEcCpuFanControl ();
     break;
   case PreMemoryInit:
     //
