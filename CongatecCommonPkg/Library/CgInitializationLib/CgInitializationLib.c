@@ -246,7 +246,6 @@ EFI_STATUS InitializeCgbc(VOID)
     // Ensure that the GEN5_HCC_ACCESS register is 0 for second range.
     IoWrite8( 0x0E10 + 0x0C, IoRead8( 0x0E10 +  0x0C) );
 
-    Status = ConfigureCgbcUarts();
     Status = CgbcSmbusIsolate();
     Status = CgbcButtonControl();
     Status = CgbcPowerLossControl();
